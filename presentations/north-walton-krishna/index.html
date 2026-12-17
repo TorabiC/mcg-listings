@@ -1904,7 +1904,7 @@ window.addEventListener('scroll', function() {
     if(!chk1.checked||!chk2.checked||name.length<2){document.getElementById('ndaError').style.display='block';return}
     ndaBtn.disabled=true;
     var id=rid(12), ct=new Date().toISOString();
-    var ref=document.referrer&&/^https:\/\/(www\.)?masoncapitalgroup\.com\//.test(document.referrer)?document.referrer.split('?')[0]:location.href.split('?')[0];
+    var ref=(window.parent!==window)?'https://www.masoncapitalgroup.com/north-walton-development-opportunity-krishna':location.href.split('?')[0];
     post(NDA_HOOK,{id:id,name:name,sig:name,email:CLIENT_EMAIL,ack:'1',ver:VER,url:ref,
       ua:navigator.userAgent.replace(/["\\\r\n]/g,'').slice(0,400),ct:ct,test:TEST});
     ls(SIGN_KEY,JSON.stringify({id:id,name:name,ct:ct,ver:VER}));
