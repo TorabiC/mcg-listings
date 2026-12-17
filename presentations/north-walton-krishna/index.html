@@ -1,95 +1,1038 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>North Walton Boulevard — Confidential | Mason Capital Group</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --navy:#16162a;--navy-light:#1a2744;--crimson:#ab012e;--gold:#c4a35a;
-  --bg:#0d0d1a;--card:#111125;--border:#2a2a44;--text:#e8e4de;--muted:#9a9ab0;
-}
-html,body{height:100%;font-family:'Lato',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
-
-/* ── Shared Gate Styles ── */
-.gate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:1000;background:var(--bg);transition:opacity .5s}
-.gate.hidden{opacity:0;pointer-events:none}
-.gate-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:48px 40px;max-width:560px;width:92%;box-shadow:0 24px 80px rgba(0,0,0,.6)}
-.gate-card h1{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:6px;color:#fff}
-.gate-card .sub{color:var(--gold);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:28px}
-.gate-card label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em}
-.gate-card input[type="password"],
-.gate-card input[type="text"]{width:100%;padding:14px 16px;border:1px solid var(--border);border-radius:8px;background:rgba(255,255,255,.04);color:#fff;font-size:1rem;font-family:'Lato',sans-serif;outline:none;transition:border-color .2s}
-.gate-card input:focus{border-color:var(--gold)}
-.gate-card .btn{display:block;width:100%;padding:15px;border:none;border-radius:8px;background:var(--crimson);color:#fff;font-size:.95rem;font-weight:700;cursor:pointer;margin-top:20px;letter-spacing:.04em;transition:background .2s}
-.gate-card .btn:hover{background:#c4012f}
-.gate-card .btn:disabled{opacity:.45;cursor:not-allowed}
-.gate-card .error{color:#ff4466;font-size:.82rem;margin-top:10px;display:none}
-.mcg-logo{display:block;width:200px;margin:0 auto 28px}
+<script>try{var s=JSON.parse(localStorage.getItem('nwk_signed_v1')||'null');if(s&&s.ver==='nw-krishna-v1')document.documentElement.classList.add('nwk-signed')}catch(e){}</script>
+<link rel="preload" as="image" href="img/hero-watercolor.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/mcg-logo-horizontal-white.webp">
+<style>/* ── Shared Gate Styles ── */
+.nwk-gate{position:relative;min-height:880px;display:flex;align-items:center;justify-content:center;padding:110px 0 60px;background:#0d0d1a;transition:opacity .4s;font-family:Lato,sans-serif;color:#e8e4de}
+.nwk-gate.nwk-hidden{opacity:0;pointer-events:none}
+.nwk-gate-card{background:#111125;border:1px solid #2a2a44;border-radius:12px;padding:48px 40px;max-width:560px;width:92%;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+.nwk-gate-card h1{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:6px;color:#fff}
+.nwk-gate-card .nwk-sub{color:#c4a35a;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:28px}
+.nwk-gate-card label{display:block;font-size:.82rem;color:#9a9ab0;margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em}
+.nwk-gate-card input[type="password"],
+.nwk-gate-card input[type="text"]{width:100%;padding:14px 16px;border:1px solid #2a2a44;border-radius:8px;background:rgba(255,255,255,.04);color:#fff;font-size:1rem;font-family:'Lato',sans-serif;outline:none;transition:border-color .2s}
+.nwk-gate-card input:focus{border-color:#c4a35a}
+.nwk-gate-card .nwk-btn{display:block;width:100%;padding:15px;border:none;border-radius:8px;background:#ab012e;color:#fff;font-size:.95rem;font-weight:700;cursor:pointer;margin-top:20px;letter-spacing:.04em;transition:background .2s}
+.nwk-gate-card .nwk-btn:hover{background:#c4012f}
+.nwk-gate-card .nwk-btn:disabled{opacity:.45;cursor:not-allowed}
+.nwk-gate-card .nwk-error{color:#ff4466;font-size:.82rem;margin-top:10px;display:none}
+.nwk-mcg-logo{display:block;width:200px;margin:0 auto 28px}
 
 /* ── NDA / Agreement Gate ── */
-.legal-scroll{max-height:380px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;padding:24px 20px;margin:20px 0;background:rgba(0,0,0,.25);font-size:.88rem;line-height:1.72;color:#ccc}
-.legal-scroll::-webkit-scrollbar{width:6px}
-.legal-scroll::-webkit-scrollbar-track{background:transparent}
-.legal-scroll::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
-.legal-scroll h2{font-family:'Playfair Display',serif;font-size:1.15rem;color:#fff;margin:24px 0 10px}
-.legal-scroll h2:first-child{margin-top:0}
-.legal-scroll h3{font-size:.95rem;color:var(--gold);margin:18px 0 8px}
-.legal-scroll p,.legal-scroll li{margin-bottom:8px}
-.legal-scroll ol,.legal-scroll ul{padding-left:22px}
-.legal-scroll strong{color:#fff}
-.legal-scroll .sig-line{border-bottom:1px solid var(--muted);display:inline-block;min-width:200px;margin:0 4px}
+.nwk-legal-scroll{max-height:380px;overflow-y:auto;border:1px solid #2a2a44;border-radius:8px;padding:24px 20px;margin:20px 0;background:rgba(0,0,0,.25);font-size:.88rem;line-height:1.72;color:#ccc}
+.nwk-legal-scroll::-webkit-scrollbar{width:6px}
+.nwk-legal-scroll::-webkit-scrollbar-track{background:transparent}
+.nwk-legal-scroll::-webkit-scrollbar-thumb{background:#2a2a44;border-radius:3px}
+.nwk-legal-scroll h2{font-family:'Playfair Display',serif;font-size:1.15rem;color:#fff;margin:24px 0 10px}
+.nwk-legal-scroll h2:first-child{margin-top:0}
+.nwk-legal-scroll h3{font-size:.95rem;color:#c4a35a;margin:18px 0 8px}
+.nwk-legal-scroll p,.nwk-legal-scroll li{margin-bottom:8px}
+.nwk-legal-scroll ol,.nwk-legal-scroll ul{padding-left:22px}
+.nwk-legal-scroll strong{color:#fff}
+.nwk-legal-scroll .nwk-sig-line{border-bottom:1px solid #9a9ab0;display:inline-block;min-width:200px;margin:0 4px}
 
-.check-row{display:flex;align-items:flex-start;gap:10px;margin:10px 0;font-size:.85rem;line-height:1.5;color:var(--muted)}
-.check-row input[type="checkbox"]{margin-top:3px;accent-color:var(--gold);min-width:18px;min-height:18px}
-.name-input-row{margin:16px 0 0}
-.name-input-row input{margin-top:6px}
-
-/* ── Presentation Frame ── */
-#presentation{display:none;width:100%;min-height:100vh}
-#presentation iframe{width:100%;border:none;min-height:100vh}
-
-/* ── Tracking Banner (admin) ── */
-.admin-banner{position:fixed;bottom:0;left:0;right:0;background:rgba(16,16,42,.95);border-top:1px solid var(--gold);padding:10px 20px;font-size:.78rem;color:var(--muted);z-index:9999;display:none}
-.admin-banner span{color:var(--gold)}
+.nwk-check-row{display:flex;align-items:flex-start;gap:10px;margin:10px 0;font-size:.85rem;line-height:1.5;color:#9a9ab0}
+.nwk-check-row input[type="checkbox"]{margin-top:3px;accent-color:#c4a35a;min-width:18px;min-height:18px}
+.nwk-name-input-row{margin:16px 0 0}
+.nwk-name-input-row input{margin-top:6px}
 
 /* ── Responsive ── */
 @media(max-width:600px){
-  .gate-card{padding:32px 24px}
-  .gate-card h1{font-size:1.3rem}
-  .legal-scroll{max-height:280px;padding:16px 14px}
+  .nwk-gate-card{padding:32px 24px}
+  .nwk-gate-card h1{font-size:1.3rem}
+  .nwk-legal-scroll{max-height:280px;padding:16px 14px}
+}
+
+html.nwk-signed .nwk-gate{display:none!important}
+html.nwk-signed #nwkPres{display:block!important}
+</style>
+
+<!-- Force fresh fetch in iframe: bypasses CDN/browser cache on every load -->
+<script>!function(){if(window.self!==window.top&&location.search.indexOf('_t=')===-1)location.replace(location.href.split('?')[0]+'?_t='+Date.now());}();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>North Walton Boulevard — Confidential | Mason Capital Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+/* ===== VARIABLES ===== */
+:root {
+  --navy: #16162a;
+  --navy-light: #1e1e3a;
+  --navy-card: #252542;
+  --crimson: #ab012e;
+  --crimson-dark: #8a0125;
+  --gold: #c4a35a;
+  --gold-light: #d4b96e;
+  --white: #ffffff;
+  --off-white: #f8f6f3;
+  --gray-50: #f0ede8;
+  --gray-200: #e0dbd3;
+  --gray-300: #bbb5aa;
+  --gray-400: #a09888;
+  --gray-500: #6b6560;
+  --gray-700: #3a3830;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Lato', 'Helvetica Neue', Arial, sans-serif;
+  --radius: 4px;
+  --transition: 0.3s ease;
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-sans); color: var(--navy); background: var(--white); line-height: 1.6; overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+/* ===== UTILITIES ===== */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 96px 0; }
+.section-alt { background: var(--off-white); }
+.section-dark { background: var(--navy); color: var(--white); }
+.section-dark p { color: var(--gray-300); }
+.section-dark .section-label { color: var(--crimson); }
+.label {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  margin-bottom: 12px;
+}
+.section-dark .label { color: var(--gold); }
+.accent-bar { width: 48px; height: 3px; background: var(--crimson); margin: 16px 0 28px; }
+.accent-bar-gold { background: var(--gold); }
+.accent-bar-center { margin-left: auto; margin-right: auto; }
+.text-center { text-align: center; }
+.text-gold { color: var(--gold); }
+.text-crimson { color: var(--crimson); }
+h1,h2,h3 { font-family: var(--font-serif); }
+h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 700; line-height: 1.15; }
+h3 { font-size: clamp(22px, 2.5vw, 30px); font-weight: 700; line-height: 1.2; }
+h4 { font-family: var(--font-sans); font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+p { line-height: 1.8; color: var(--gray-500); margin-bottom: 16px; font-size: 16px; }
+p:last-child { margin-bottom: 0; }
+.section-dark p { color: var(--gray-300); }
+.mb-8 { margin-bottom: 8px; }
+.mb-16 { margin-bottom: 16px; }
+.mb-24 { margin-bottom: 24px; }
+.mb-40 { margin-bottom: 40px; }
+.mb-56 { margin-bottom: 56px; }
+
+/* ===== NAV ===== */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 127px; height: 64px;
+  background: rgba(22,22,42,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(196,163,90,0.2);
+}
+.nav-logo img { height: 36px; width: auto; }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a {
+  color: var(--gray-300);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  transition: color var(--transition);
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-toggle { display: none; background: none; border: none; color: var(--white); font-size: 22px; cursor: pointer; padding: 4px; }
+@media(max-width:860px) {
+  .nav-links {
+    display: none; position: fixed; top: 64px; left: 0; right: 0;
+    background: var(--navy); flex-direction: column; gap: 0;
+    border-bottom: 1px solid rgba(196,163,90,0.18);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: 16px 40px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .nav-toggle { display: block; }
+  .nav { padding: 0 24px; }
+}
+
+/* ===== HERO ===== */
+/* ===== HERO ===== */
+.hero {
+  position: relative; min-height: 720px; display: flex; align-items: flex-end;
+  background:
+    linear-gradient(180deg, rgba(22,22,42,0.80) 0%, rgba(22,22,42,0.45) 35%, rgba(22,22,42,0.40) 55%, rgba(22,22,42,0.65) 75%, rgba(22,22,42,0.95) 100%),
+    url('img/hero-watercolor.webp') center 40%/cover no-repeat;
+  padding: 120px 0 80px; overflow: hidden;
+}
+.hero::before { content:''; position:absolute; top:0; left:0; right:0; height:5px; background:var(--crimson); z-index:2; }
+.hero::after  { content:''; position:absolute; bottom:0; left:0; right:0; height:5px; background:var(--crimson); z-index:2; }
+.hero .container { position:relative; z-index:1; width:100%; }
+.hero-badge {
+  display: inline-block; background: var(--crimson); color: var(--white);
+  font-size: 11px; font-weight: 900; letter-spacing: 5px; padding: 10px 24px;
+  margin-bottom: 32px;
+}
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(40px, 7vw, 72px);
+  font-weight: 900; color: var(--white); line-height: 1.05; margin-bottom: 12px;
+}
+.hero-address {
+  font-size: clamp(14px, 2.5vw, 20px); color: var(--gold);
+  letter-spacing: 4px; font-weight: 300; margin-bottom: 24px; text-transform: uppercase;
+}
+.hero-divider { width: 80px; height: 3px; background: var(--crimson); margin-bottom: 28px; }
+.hero-price {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 700; color: var(--white); margin-bottom: 32px;
+}
+.hero-stats { display: flex; flex-wrap: wrap; gap: 40px; margin-bottom: 24px; }
+.hero-stat .val { font-family: var(--font-serif); font-size: 20px; font-weight: 700; color: var(--white); display: block; }
+.hero-stat .lbl { font-size: 10px; color: var(--gray-300); letter-spacing: 1.5px; margin-top: 2px; text-transform: uppercase; display: block; }
+.hero-tagline { font-size: 13px; color: var(--gray-400); letter-spacing: 1.5px; }
+.hero-logo { position: absolute; bottom: 16px; right: 24px; }
+.hero-logo img { height: 44px; width: auto; }
+@media(max-width:600px) {
+  .hero-stats { gap: 20px; }
+  .hero-stat .val { font-size: 16px; }
+  .hero-logo { position: static; margin-top: 28px; }
+  .hero-logo img { height: 36px; }
+}
+
+/* ===== OPPORTUNITY (light) ===== */
+/* ===== OPPORTUNITY SPLIT ===== */
+.opp-split {
+  display: grid;
+  grid-template-columns: 50fr 50fr;
+  min-height: 600px;
+  align-items: stretch;
+  overflow: hidden;
+}
+.opp-text-col {
+  padding: 96px clamp(24px, 3vw, 48px) 96px max(calc((100vw - 1100px) / 2), 32px);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.opp-image-col {
+  position: relative; overflow: hidden;
+  margin-right: -64px;
+}
+/* left fade — mirrors right fade but stays clear of the survey polygon */
+.opp-image-col::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, #ffffff 0%, transparent 22%);
+  pointer-events: none;
+  z-index: 2;
+}
+/* right fade — fades out to white towards page edge */
+.opp-image-col::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, transparent 55%, #ffffff 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+.opp-image-col img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  /* shift content slightly right so the left edge reveals road/tree before survey */
+  object-position: 38% center;
+  display: block;
+}
+.aerial-caption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(0deg, rgba(22,22,42,0.85) 0%, transparent 100%);
+  padding: 32px 20px 16px;
+  font-size: 11px; color: rgba(255,255,255,0.7); text-align: center; letter-spacing: .08em;
+}
+.opp-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4vw, 50px);
+  font-weight: 700; line-height: 1.1; color: var(--navy);
+  margin-bottom: 24px;
+}
+.opp-quote em { color: var(--crimson); font-style: italic; }
+.opp-metrics {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  background: transparent; border: none;
+  overflow: visible; margin-top: 32px;
+}
+.metric-cell {
+  background: var(--white); padding: 24px 26px;
+  border-radius: 6px;
+  box-shadow:
+    0 8px 32px rgba(0,0,0,0.13),
+    0 2px 8px  rgba(0,0,0,0.09),
+    0 0px 2px  rgba(0,0,0,0.06);
+}
+.metric-cell .num { font-family: var(--font-serif); font-size: 38px; font-weight: 700; color: var(--crimson); line-height: 1; }
+.metric-cell .desc { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--gray-400); margin-top: 6px; }
+@media(max-width:900px) {
+  .opp-split { grid-template-columns: 1fr; min-height: auto; }
+  .opp-text-col { padding: 64px 24px; }
+  .opp-image-col { min-height: 55vw; position: relative; }
+}
+
+/* ===== ADVANTAGES (dark) ===== */
+.advantages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1px; background: rgba(255,255,255,0.06); border-radius: var(--radius); overflow: hidden; }
+.adv-card { background: rgba(255,255,255,0.04); padding: 36px 30px; transition: background var(--transition); }
+.adv-card:hover { background: rgba(255,255,255,0.07); }
+.adv-icon { width: 40px; height: 40px; margin-bottom: 20px; }
+.adv-card h4 { color: var(--white); font-size: 17px; margin-bottom: 12px; }
+.adv-card p { font-size: 14px; line-height: 1.75; color: var(--gray-300); }
+
+/* ===== COTTAGE COURT (light alt) ===== */
+.cottage-intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; margin-bottom: 64px; }
+.cottage-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3.5vw, 40px);
+  font-weight: 700; line-height: 1.2; color: var(--navy); margin-bottom: 20px;
+}
+.cottage-quote em { color: var(--crimson); font-style: italic; }
+.regs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.reg-card {
+  background: var(--white); border: 1px solid var(--gray-200);
+  border-radius: var(--radius); padding: 24px 22px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.reg-card:hover { border-color: var(--crimson); box-shadow: 0 4px 24px rgba(171,1,46,0.08); }
+.reg-card .reg-num { font-family: var(--font-serif); font-size: 36px; font-weight: 900; color: var(--crimson); display: block; margin-bottom: 4px; }
+.reg-card h4 { font-size: 14px; color: var(--navy); margin-bottom: 8px; letter-spacing: .04em; text-transform: uppercase; }
+.reg-card p { font-size: 13px; line-height: 1.7; }
+.zoning-bar {
+  background: var(--navy); color: var(--white); border-radius: var(--radius);
+  padding: 32px 36px; margin-top: 40px;
+  display: flex; align-items: center; gap: 32px;
+}
+.zoning-bar-icon { width: 48px; height: 48px; flex-shrink: 0; }
+.zoning-bar h4 { font-size: 17px; color: var(--white); margin-bottom: 6px; }
+.zoning-bar p { font-size: 14px; color: var(--gray-300); margin: 0; line-height: 1.65; }
+.process-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 0; position: relative; margin-top: 56px; }
+.process-steps::before { content:''; position:absolute; top:28px; left:0; right:0; height:1px; background:var(--gray-200); }
+.process-step { text-align: center; padding: 0 16px; position: relative; }
+.step-num {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--white); border: 2px solid var(--crimson);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-serif); font-size: 22px; font-weight: 700; color: var(--crimson);
+  margin: 0 auto 20px; position: relative; z-index: 1;
+}
+.process-step h4 { font-size: 14px; color: var(--navy); margin-bottom: 8px; }
+.process-step p { font-size: 13px; color: var(--gray-500); }
+@media(max-width:800px) { .cottage-intro-grid { grid-template-columns: 1fr; gap: 40px; } .regs-grid { grid-template-columns: 1fr; } .process-steps::before { display:none; } .zoning-bar { flex-direction: column; gap: 16px; } }
+
+/* ===== DEVELOPMENT CONCEPT (dark) ===== */
+.concept-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: start; }
+.concept-img-wrap {
+  border-radius: 6px;
+  /* 3D lift: drop-shadow follows the masked image alpha for a floating effect */
+  filter:
+    drop-shadow(0 36px 52px rgba(0,0,0,0.55))
+    drop-shadow(0 10px 20px rgba(0,0,0,0.32))
+    drop-shadow(0 2px 6px rgba(0,0,0,0.20));
+}
+.concept-img-wrap img {
+  width: 100%;
+  display: block;
+  border-radius: 4px;
+  /* All-edge fade — gentle dissolve on every margin */
+  -webkit-mask-image:
+    linear-gradient(to right,  transparent 0%, black 9%, black 91%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right,  transparent 0%, black 9%, black 91%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%);
+  mask-composite: intersect;
+}
+.concept-bullets { list-style: none; margin: 24px 0; }
+.concept-bullets li {
+  display: flex; align-items: flex-start; gap: 14px;
+  margin-bottom: 20px; font-size: 15px; color: rgba(255,255,255,0.90); line-height: 1.70;
+}
+.concept-bullets li::before {
+  content: ''; width: 5px; height: 5px; background: var(--gold);
+  border-radius: 50%; flex-shrink: 0; margin-top: 9px;
+}
+.concept-bullets li strong { color: var(--white); }
+.concept-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(196,163,90,0.15); border: 1px solid rgba(196,163,90,0.2); border-radius: var(--radius); overflow: hidden; margin-top: 28px; }
+.cstat { background: rgba(255,255,255,0.04); padding: 18px 20px; }
+.cstat .n { font-family: var(--font-serif); font-size: 26px; font-weight: 700; color: var(--gold); text-shadow: 0 0 22px rgba(255,255,255,0.55), 0 2px 8px rgba(0,0,0,0.65); }
+.cstat .d { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,0.90); margin-top: 2px; text-shadow: 0 0 16px rgba(196,163,90,0.70), 0 1px 6px rgba(0,0,0,0.60); }
+.concept-disclaimer {
+  font-size: 12px; color: rgba(255,255,255,0.72); text-shadow: 0 0 14px rgba(196,163,90,0.55), 0 1px 5px rgba(0,0,0,0.55);
+  border-left: 2px solid rgba(196,163,90,0.3);
+  padding-left: 14px; margin-top: 28px; line-height: 1.7;
+}
+@media(max-width:800px) { .concept-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+/* ===== INVESTMENT THESIS (light) ===== */
+.thesis-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+.thesis-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3.5vw, 40px);
+  font-weight: 700; line-height: 1.2; color: var(--navy); margin-bottom: 20px;
+}
+.thesis-quote em { color: var(--crimson); font-style: italic; }
+.thesis-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 56px;
+  border-top: 1px solid var(--gray-200);
+}
+.thesis-metric {
+  padding: 30px 28px 26px;
+  border-right: 1px solid var(--gray-200);
+  position: relative;
+  background: var(--white);
+}
+.thesis-metric:last-child { border-right: none; }
+.thesis-metric::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 0;
+  width: 44px; height: 3px;
+  background: linear-gradient(to right, var(--gold), var(--crimson));
+}
+.thesis-metric .t-num {
+  font-family: var(--font-serif);
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+.thesis-metric .t-label {
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  font-weight: 700;
+  margin-top: 10px;
+  display: block;
+}
+.thesis-metric .t-note {
+  font-size: 12.5px;
+  color: var(--gray-500);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+.thesis-case { display: flex; flex-direction: column; gap: 20px; }
+.thesis-item {
+  display: flex; gap: 20px; align-items: flex-start;
+  padding: 22px; background: var(--off-white); border-radius: var(--radius);
+  border-left: 4px solid var(--crimson);
+}
+.thesis-item-icon { width: 36px; height: 36px; flex-shrink: 0; }
+.thesis-item h4 { font-size: 15px; color: var(--navy); margin-bottom: 6px; }
+.thesis-item p { font-size: 13px; color: var(--gray-500); line-height: 1.7; margin: 0; }
+@media(max-width:800px) { .thesis-grid { grid-template-columns: 1fr; gap: 40px; } .thesis-metrics { grid-template-columns: 1fr 1fr; } }
+
+/* ===== WHY MCG (dark) ===== */
+.value-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 24px; }
+.value-card {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(196,163,90,0.1);
+  border-radius: var(--radius); padding: 32px 28px;
+  transition: border-color var(--transition), background var(--transition);
+}
+.value-card:hover { border-color: rgba(196,163,90,0.35); background: rgba(255,255,255,0.07); }
+.value-card .icon { margin-bottom: 18px; }
+.value-card h4 { font-size: 16px; color: var(--white); margin-bottom: 10px; }
+.value-card p { font-size: 14px; line-height: 1.75; }
+
+/* ===== BROKER (light alt) ===== */
+.broker-grid { display: grid; grid-template-columns: 340px 1fr; gap: 72px; align-items: start; }
+.broker-img-wrap {
+  position: relative; border-radius: var(--radius); overflow: hidden;
+  box-shadow: 0 16px 48px rgba(22,22,42,0.15);
+}
+.broker-img-wrap img { width: 100%; display: block; }
+.broker-img-wrap::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 5px; background: var(--crimson);
+}
+.broker-details h3 { font-family: var(--font-serif); font-size: clamp(26px, 3vw, 36px); color: var(--navy); margin-bottom: 4px; }
+.broker-title { color: var(--crimson); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; margin-bottom: 22px; display: block; }
+.broker-contact { display: flex; flex-direction: column; gap: 10px; margin: 24px 0; padding: 24px; background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius); }
+.broker-contact .item { font-size: 14px; color: var(--gray-700); }
+.broker-contact .item strong { color: var(--crimson); font-size: 10px; letter-spacing: .15em; text-transform: uppercase; margin-right: 10px; }
+.credential-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.credential-badge {
+  border: 1px solid var(--gray-200); padding: 5px 14px;
+  font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--gray-500); border-radius: 2px;
+}
+@media(max-width:800px) { .broker-grid { grid-template-columns: 1fr; gap: 40px; } .broker-img-wrap { max-width: 280px; } }
+
+/* ===== CTA ===== */
+.cta-section { background: var(--crimson); padding: 96px 24px; text-align: center; }
+.cta-section h2 { font-family: var(--font-serif); color: var(--white); font-size: clamp(28px,4vw,48px); margin-bottom: 16px; }
+.cta-section p { color: rgba(255,255,255,0.85); max-width: 600px; margin: 0 auto 40px; font-size: 17px; }
+.cta-buttons { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+
+/* ── COMBINED WHY-BUY + BROKER + CTA ─────────────────────────────────────── */
+/* Fade #thesis (Investment section) bottom into the dark why-buy section */
+#thesis {
+  position: relative;
+  padding-bottom: 320px; /* clears the 280px ::after gradient overlay */
+}
+#thesis::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 120px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(10,14,26,0.28) 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Shared wrapper: one background behind why-buy-section + footer */
+.final-bg-wrap {
+  position: relative;
+  overflow: hidden;   /* clips the abs-positioned parallax/overlay */
+}
+.why-buy-section {
+  position: relative;
+  z-index: 0;
+  padding: 0;
+  overflow: visible;  /* wrapper handles clipping now */
+}
+.why-buy-parallax {
+  position: absolute;
+  inset: 0;
+  background-image: url('img/mcg-branded-render.webp');
+  background-size: cover;
+  background-position: center 30%;
+  background-attachment: scroll;  /* fixed is broken inside iframes */
+  z-index: -3;
+}
+/* dark tint over the photo */
+.why-buy-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 14, 26, 0.74);
+  z-index: -2;
+}
+/* top fade — very subtle entry from thesis */
+.why-buy-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 80px;
+  background: linear-gradient(to bottom, rgba(10,14,26,0.28) 0%, transparent 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+/* bottom — no fade, image flows into footer */
+.why-buy-section::after {
+  display: none;
+}
+.why-buy-inner {
+  position: relative;
+  z-index: 2;
+  padding: 96px 24px 100px;
+}
+/* reason cards */
+.reason-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+.reason-card {
+  background: rgba(255,255,255,0.86);
+  border: none;
+  border-radius: 4px;
+  padding: 32px 28px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.14);
+  transition: transform .22s, box-shadow .22s, background .22s;
+  position: relative;
+}
+.reason-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 48px rgba(0,0,0,0.28);
+  background: rgba(255,255,255,0.99);
+  z-index: 5;
+}
+.reason-card .rc-num {
+  display: block;
+  font-size: 13px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: #c4a35a;
+  font-weight: 800;
+  margin-bottom: 16px;
+  opacity: 1;
+}
+.reason-card h4 {
+  color: var(--navy) !important;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+.reason-card p {
+  color: #3c3f50 !important;
+  font-size: 13.5px;
+  line-height: 1.78;
+  margin: 0;
+}
+.buy-broker-info h3 { color: var(--navy) !important; }
+.buy-broker-info p { color: #3c3f50 !important; font-size: 13.5px; line-height: 1.78; }
+.buy-broker-contacts a { color: var(--navy) !important; }
+.reason-card:hover { border-color: rgba(196,163,90,0.55); background: rgba(10,14,26,0.70); }
+.reason-card .rc-icon {
+  display: none !important;
+  width: 0; height: 0;
+}
+.reason-card h4 {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--gold);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+/* .reason-card p legacy white rule removed */
+/* divider */
+.why-buy-divider {
+  border: none;
+  border-top: 1px solid rgba(196,163,90,0.22);
+  margin: 0 0 32px;
+}
+/* broker + cta bottom row */
+.buy-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.buy-broker-card {
+  background: rgba(255,255,255,0.94);
+  border: none;
+  border-radius: 4px;
+  padding: 36px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.14);
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+}
+.buy-broker-info h3 { color: var(--navy); }
+.buy-broker-info .broker-title { color: var(--crimson); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; display: block; margin-bottom: 14px; }
+.buy-broker-info p { color: #3c3f50; font-size: 13.5px; line-height: 1.78; }
+.buy-broker-contacts a { color: var(--navy); border-color: rgba(10,14,26,0.12); }
+.buy-broker-contacts a:hover { color: var(--crimson); }
+.buy-broker-card img {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  border: 2px solid rgba(196,163,90,0.5);
+  flex-shrink: 0;
+}
+.buy-broker-info h3 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.buy-broker-info .broker-title {
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 12px;
+}
+.buy-broker-info p {
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+.buy-broker-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.buy-broker-contacts a {
+  font-size: 13px;
+  color: rgba(255,255,255,0.72);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: color .2s;
+}
+.buy-broker-contacts a:hover { color: var(--gold); }
+.buy-cta-card {
+  background: var(--navy);
+  border: 1px solid rgba(196,163,90,0.2);
+  border-radius: 4px;
+  padding: 48px 40px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  text-align: center;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.22);
+}
+.buy-cta-card h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(22px,2.6vw,34px);
+  color: var(--white);
+  margin-bottom: 16px;
+  line-height: 1.25;
+}
+.buy-cta-card p {
+  font-size: 15px;
+  color: rgba(255,255,255,0.80);
+  margin-bottom: 32px;
+  line-height: 1.65;
+}
+.buy-cta-card .cta-buttons { margin-bottom: 0; }
+@media(max-width:960px) {
+  .reason-grid { grid-template-columns: repeat(2,1fr); }
+  .buy-bottom-grid { grid-template-columns: 1fr; }
+}
+@media(max-width:600px) {
+  .reason-grid { grid-template-columns: 1fr; }
+  .buy-broker-card { flex-direction: column; }
+}
+.btn {
+  display: inline-block; padding: 15px 40px;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 700;
+  letter-spacing: .1em; text-transform: uppercase; border-radius: 2px;
+  text-decoration: none; transition: all var(--transition); cursor: pointer;
+}
+.btn-navy { background: var(--navy); color: var(--white); }
+.btn-navy:hover { background: var(--navy-light); }
+.btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.55); }
+.btn-outline:hover { background: rgba(255,255,255,0.1); border-color: var(--white); }
+
+/* ===== FOOTER ===== */
+.footer {
+  position: relative;
+  z-index: 2;          /* sits above the shared parallax/overlay in .final-bg-wrap */
+  background: transparent;
+  border-top: none;
+  padding: 48px 24px;
+  text-align: center;
+}
+.footer::before { display: none; }
+.footer::after  { display: none; }
+.footer img { height: 28px; width: auto; margin: 0 auto 18px; opacity: .65; }
+.footer p { font-size: 12px; color: var(--gray-400); max-width: 720px; margin: 0 auto 6px; line-height: 1.7; }
+
+/* ===== SCROLL REVEAL ===== */
+.animate { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+.animate.visible { opacity: 1; transform: none; }
+
+/* ===== COMMUNITY BAND — single parallax band spanning Framework + Concept ===== */
+.community-band {
+  position: relative;
+  overflow: hidden;
+}
+.community-band-bg {
+  position: absolute;
+  top: -25%; left: 0;
+  width: 100%; height: 150%;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+  z-index: 0;
+  will-change: transform;
+  pointer-events: none;
+}
+/* dark overlay covering the whole band for text legibility */
+.community-band-overlay {
+  position: absolute; inset: 0;
+  background: rgba(14,14,28,0.52);
+  z-index: 1;
+  pointer-events: none;
+}
+/* top fade: blend from the dark Advantages section above */
+.band-top-fade {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 140px;
+  background: linear-gradient(180deg, #16162a 0%, transparent 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+/* bottom fade: melt into the white Thesis section below */
+.band-bottom-fade {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 160px;
+  background: linear-gradient(0deg, #ffffff 0%, transparent 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ===== FRAMEWORK SECTION ===== */
+.framework-section {
+  position: relative;
+  padding: 96px 0 0;
+  background: transparent;
+  color: var(--white);
+}
+.framework-section .label { color: var(--gold); }
+.framework-section h2 { color: var(--white); }
+.framework-section p { color: rgba(255,255,255,0.95); font-size: 15px; line-height: 1.75; }
+.framework-section .accent-bar { background: var(--gold); }
+.framework-section strong { color: var(--white); }
+.framework-section .cottage-quote { color: var(--white); }
+.framework-section .reg-card {
+  background: rgba(10,10,25,0.62);
+  border: 1px solid rgba(196,163,90,0.35);
+  backdrop-filter: blur(10px);
+}
+.framework-section .reg-card:hover {
+  border-color: rgba(196,163,90,0.60);
+  background: rgba(10,10,25,0.75);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+.framework-section .reg-card h4 { color: var(--white); }
+.framework-section .reg-card p { color: rgba(255,255,255,0.93); font-size: 14px; line-height: 1.65; }
+.framework-section .step-num {
+  background: rgba(255,255,255,0.08);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.framework-section .process-step h4 { color: var(--white); }
+.framework-section .process-step p { color: rgba(255,255,255,0.93); font-size: 14px; }
+.framework-section .process-steps::before { background: rgba(196,163,90,0.25); }
+.framework-section .section-header p { color: rgba(255,255,255,0.88); }
+.framework-section h3 { color: var(--white); }
+.framework-section .zoning-bar {
+  background: rgba(10,10,25,0.62) !important;
+  border-color: rgba(196,163,90,0.35) !important;
+  backdrop-filter: blur(10px);
+}
+.framework-section .cottage-intro-grid > div:first-child > p,
+.framework-section .cottage-intro-grid > div:first-child > .cottage-quote {
+  background: rgba(10,10,25,0.50);
+  border-radius: 4px;
+  padding: 16px 20px;
+}
+
+/* ===== CONCEPT SECTION ===== */
+.concept-section {
+  position: relative;
+  padding: 96px 0;
+  background: transparent;
+  color: var(--white);
+}
+.concept-section .label { color: var(--gold); }
+.concept-section h2 { color: var(--white); }
+.concept-section p { color: rgba(255,255,255,0.95); font-size: 15px; line-height: 1.75; }
+
+/* All text inside band sections gets a subtle shadow for legibility */
+.framework-section .container *,
+.concept-section .container * {
+  text-shadow: 0 1px 14px rgba(0,0,0,0.92), 0 2px 5px rgba(0,0,0,0.72);
+}
+.framework-section .reg-card *,
+.framework-section .zoning-bar * { text-shadow: none; }
+
+/* Containers are above overlays */
+.framework-section > .container,
+.concept-section > .container {
+  position: relative;
+  z-index: 3;
+}
+
+/* ─── WHY-BUY TAGLINE (Enclave-style italic serif quote) ─────────────── */
+.buy-tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(22px, 3vw, 38px);
+  color: var(--white);
+  text-align: center;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  max-width: 680px;
+  margin: 0 auto 56px;
+  padding-top: 16px;
+}
+.buy-tagline-sub {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgba(196,163,90,0.7);
+  margin-top: 14px;
+  margin-bottom: 0;
+}
+
+/* ── Unified broker + CTA card ─────────────────────────────────── */
+.buy-unified-card {
+  background: rgba(255,255,255,0.86);
+  border: none;
+  border-radius: 4px;
+  padding: 48px 44px;
+  box-shadow: 0 4px 28px rgba(0,0,0,0.16);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 0 44px;
+  align-items: start;
+  margin-top: 60px;
+}
+.buy-unified-left {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+.buy-unified-divider {
+  background: rgba(10,14,26,0.10);
+  align-self: stretch;
+}
+.buy-unified-right { }
+.buy-unified-label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #c4a35a;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+.buy-unified-name {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  color: var(--navy) !important;
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+.buy-unified-cta-h {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  color: var(--navy) !important;
+  line-height: 1.2;
+  margin-bottom: 18px;
+  font-weight: 700;
+}
+.buy-unified-card .broker-title {
+  color: var(--crimson) !important;
+  font-size: 11px;
+  letter-spacing: .10em;
+  text-transform: uppercase;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 16px;
+}
+.buy-unified-card p {
+  color: #3c3f50 !important;
+  font-size: 13.5px;
+  line-height: 1.78;
+}
+.buy-unified-card img {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  border: 2px solid rgba(196,163,90,0.5);
+  flex-shrink: 0;
+}
+.buy-unified-card .buy-broker-contacts {
+  margin-top: 18px;
+}
+.buy-unified-card .buy-broker-contacts a {
+  color: var(--navy) !important;
+  border-color: rgba(10,14,26,0.12) !important;
+  font-size: 13px;
+}
+.buy-unified-card .buy-broker-contacts a:hover {
+  color: var(--crimson) !important;
+}
+.buy-unified-card .btn-navy {
+  background: var(--navy) !important;
+  color: var(--white) !important;
+  border-color: var(--navy) !important;
+  text-align: center;
+}
+.buy-unified-card .btn-outline {
+  background: transparent !important;
+  color: var(--navy) !important;
+  border: 1.5px solid rgba(10,14,26,0.3) !important;
+  text-align: center;
+}
+.buy-unified-card .btn-outline:hover {
+  background: var(--navy) !important;
+  color: var(--white) !important;
+}
+.buy-unified-card .cta-buttons {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+.buy-unified-license {
+  font-size: 11px;
+  color: rgba(10,14,26,0.32) !important;
+  margin-top: 22px;
+  margin-bottom: 0;
+}
+
+
+/* Hover state — ensure text is white over dark navy background */
+.reason-card:hover h4 {
+  color: var(--white) !important;
+}
+.reason-card:hover p {
+  color: rgba(255,255,255,0.88) !important;
+}
+.reason-card:hover .rc-num {
+  color: var(--gold) !important;
 }
 </style>
+<meta name="copyright" content="© 2026 Mason Capital Group. All Rights Reserved. Proprietary material — no use, reproduction, or implementation without MCG's prior written consent.">
 </head>
 <body>
-
 <!-- ═══════════ GATE 1: PASSWORD ═══════════ -->
-<div class="gate" id="passwordGate">
-  <div class="gate-card">
-    <img src="https://torabic.github.io/mcg-listings/presentations/north-walton-blvd/mcg-logo-horizontal-white.png" alt="Mason Capital Group" class="mcg-logo">
+<div class="nwk-gate" id="passwordGate">
+  <div class="nwk-gate-card">
+    <img src="img/mcg-logo-horizontal-white.webp" alt="Mason Capital Group" class="nwk-mcg-logo">
     <h1>Confidential Investment Opportunity</h1>
-    <p class="sub">North Walton Boulevard · Bentonville</p>
+    <p class="nwk-sub">North Walton Boulevard · Bentonville</p>
     <label for="pwd">Access Code</label>
     <input type="password" id="pwd" placeholder="Enter access code" autocomplete="off">
-    <button class="btn" id="pwdBtn" onclick="checkPassword()">Continue</button>
-    <p class="error" id="pwdError">Invalid access code. Please try again.</p>
-    <p style="text-align:center;margin-top:18px;font-size:.78rem;color:var(--muted)">
-      This material is confidential and restricted.<br>Contact <a href="mailto:Info@MasonCapitalGroup.com" style="color:var(--gold);text-decoration:none">Info@MasonCapitalGroup.com</a> for access.
+    <button class="nwk-btn" id="pwdBtn" onclick="checkPassword()">Continue</button>
+    <p class="nwk-error" id="pwdError">Invalid access code. Please try again.</p>
+    <p style="text-align:center;margin-top:18px;font-size:.78rem;color:#9a9ab0">
+      This material is confidential and restricted.<br>Contact <a href="mailto:Info@MasonCapitalGroup.com" style="color:#c4a35a;text-decoration:none">Info@MasonCapitalGroup.com</a> for access.
     </p>
   </div>
 </div>
 
 <!-- ═══════════ GATE 2: NDA + AGREEMENT ═══════════ -->
-<div class="gate hidden" id="ndaGate" style="display:none">
-  <div class="gate-card" style="max-width:680px">
-    <img src="https://torabic.github.io/mcg-listings/presentations/north-walton-blvd/mcg-logo-horizontal-white.png" alt="Mason Capital Group" class="mcg-logo">
+<div class="nwk-gate nwk-hidden" id="ndaGate" style="display:none">
+  <div class="nwk-gate-card" style="max-width:680px">
+    <img src="img/mcg-logo-horizontal-white.webp" alt="Mason Capital Group" class="nwk-mcg-logo">
     <h1>Non-Disclosure &amp; Compensation Agreement</h1>
-    <p class="sub">Required Before Viewing</p>
+    <p class="nwk-sub">Required Before Viewing</p>
 
-    <div class="legal-scroll" id="legalText">
+    <div class="nwk-legal-scroll" id="legalText">
 
 <h2>NON-DISCLOSURE AGREEMENT</h2>
 
@@ -121,7 +1064,7 @@ html,body{height:100%;font-family:'Lato',sans-serif;background:var(--bg);color:v
 <h3>5. Remedies</h3>
 <p>The Receiving Party acknowledges that any breach of this NDA may cause irreparable harm to MCG, and that MCG shall be entitled to seek injunctive relief, specific performance, and all other remedies available at law or in equity, including but not limited to monetary damages and attorney's fees.</p>
 
-<hr style="border-color:var(--border);margin:28px 0">
+<hr style="border-color:#2a2a44;margin:28px 0">
 
 <h2>COMPENSATION AGREEMENT</h2>
 
@@ -147,43 +1090,724 @@ html,body{height:100%;font-family:'Lato',sans-serif;background:var(--bg);color:v
 
     </div>
 
-    <div class="check-row">
+    <div class="nwk-check-row">
       <input type="checkbox" id="chkNDA">
-      <label for="chkNDA" style="text-transform:none;letter-spacing:normal;color:var(--text);cursor:pointer">
+      <label for="chkNDA" style="text-transform:none;letter-spacing:normal;color:#e8e4de;cursor:pointer">
         I have read and agree to the <strong>Non-Disclosure Agreement</strong> above. I understand that all information disclosed is confidential and proprietary to Mason Capital Group, LLC.
       </label>
     </div>
 
-    <div class="check-row">
+    <div class="nwk-check-row">
       <input type="checkbox" id="chkComp">
-      <label for="chkComp" style="text-transform:none;letter-spacing:normal;color:var(--text);cursor:pointer">
+      <label for="chkComp" style="text-transform:none;letter-spacing:normal;color:#e8e4de;cursor:pointer">
         I have read and agree to the <strong>Compensation Agreement</strong> above. I understand that should I or any affiliated party acquire the Property, Mason Capital Group, LLC is entitled to a commission of 6% of the purchase price, payable at closing prior to title transfer.
       </label>
     </div>
 
-    <div class="name-input-row">
+    <div class="nwk-name-input-row">
       <label for="legalName">Full Legal Name (Electronic Signature)</label>
       <input type="text" id="legalName" placeholder="Enter your full legal name">
     </div>
 
-    <button class="btn" id="ndaBtn" disabled onclick="acceptAgreement()">Accept &amp; View Presentation</button>
-    <p class="error" id="ndaError">Please check both boxes and enter your full legal name.</p>
-    <p style="text-align:center;margin-top:14px;font-size:.75rem;color:var(--muted)">
+    <button class="nwk-btn" id="ndaBtn" disabled onclick="acceptAgreement()">Accept &amp; View Presentation</button>
+    <p class="nwk-error" id="ndaError">Please check both boxes and enter your full legal name.</p>
+    <p style="text-align:center;margin-top:14px;font-size:.75rem;color:#9a9ab0">
       Your acceptance is recorded with a timestamp and your browser details.
     </p>
   </div>
 </div>
 
-<!-- ═══════════ PRESENTATION (iframe) ═══════════ -->
-<div id="presentation">
-  <iframe id="presFrame" src="about:blank" allow="fullscreen"></iframe>
+
+<div id="nwkPres" style="display:none">
+
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo"><a href="https://www.masoncapitalgroup.com" target="_blank"><img loading="lazy" decoding="async" src="img/mcg-logo-horizontal-white.webp" alt="Mason Capital Group"></a></div>
+  <div class="nav-links" id="navLinks">
+    <a href="#opportunity">Overview</a>
+    <a href="#advantages">Advantages</a>
+    <a href="#framework">Framework</a>
+    <a href="#concept">Concept</a>
+    <a href="#thesis">Investment</a>
+    <a href="#broker">Advisor</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="property">
+  <div class="container">
+    <div class="hero-badge">INVESTMENT OPPORTUNITY</div>
+    <div class="hero-title">North Walton<br>Boulevard</div>
+    <div class="hero-address">Bentonville, Arkansas</div>
+    <div class="hero-divider"></div>
+    <div class="hero-price">$3,500,000</div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="val">6.5&plusmn; Acres</div><div class="lbl">Total Acreage</div></div>
+      <div class="hero-stat"><div class="val">90+ Units</div><div class="lbl">Planned Residences</div></div>
+      <div class="hero-stat"><div class="val">13.8 / Acre</div><div class="lbl">Density</div></div>
+      <div class="hero-stat"><div class="val">Cottage PUD</div><div class="lbl">Development Type</div></div>
+    </div>
+    <div class="hero-tagline">6.5-Acre Wooded Infill Development Opportunity &nbsp;&bull;&nbsp; Bentonville, Arkansas</div>
+    <div class="hero-logo">
+      <a href="https://www.masoncapitalgroup.com" target="_blank"><img loading="lazy" decoding="async" src="img/mcg-logo-horizontal-white.webp" alt="Mason Capital Group"></a>
+    </div>
+  </div>
+</section>
+
+<!-- THE OPPORTUNITY (light) -->
+<section id="opportunity" style="overflow:hidden;">
+  <div class="opp-split">
+    <div class="opp-text-col animate">
+      <span class="label">The Opportunity</span>
+      <div class="opp-quote">A village in<br><em>the tree line.</em></div>
+      <div class="accent-bar"></div>
+      <p>A rare 6.5-acre wooded parcel inside Bentonville &mdash; large enough for a genuine master-planned community, rare enough to be effectively non-replenishable. The concept scatters ninety-plus cottage residences across the site in intimate clusters, each oriented around a shared courtyard, while retail and commercial space anchors the North Walton Boulevard frontage.</p>
+      <p>A central greenway runs the full length of the parcel. A bike and pedestrian loop traces its perimeter. The connective tissue of the community is parkland and path &mdash; not pavement and curb. At 13.8 units per acre, the plan delivers meaningful density while preserving the wooded character that defines this site and its surroundings.</p>
+      <div class="opp-metrics">
+        <div class="metric-cell"><div class="num">6.5&plusmn;</div><div class="desc">Acres</div></div>
+        <div class="metric-cell"><div class="num">90+</div><div class="desc">Planned Residences</div></div>
+        <div class="metric-cell"><div class="num">13.8</div><div class="desc">Units per Acre</div></div>
+        <div class="metric-cell"><div class="num">$38.9K</div><div class="desc">Land Cost / Unit</div></div>
+      </div>
+    </div>
+    <div class="opp-image-col animate">
+      <img loading="lazy" decoding="async" src="img/opportunity-aerial.webp" alt="North Walton Boulevard &mdash; Aerial Site View with Boundary Survey">
+      <div class="aerial-caption">Boundary survey overlaid &mdash; 6.5&plusmn; acres fronting N Walton Blvd, Bentonville</div>
+    </div>
+  </div>
+</section>
+
+<!-- SITE ADVANTAGES (dark) -->
+<section class="section section-dark" id="advantages">
+  <div class="container">
+    <div class="section-header text-center animate mb-56">
+      <span class="label">Site Advantages</span>
+      <h2 style="color:var(--white);margin-top:8px;">An Established Address<br>With Room to Build</h2>
+      <div class="accent-bar accent-bar-gold accent-bar-center" style="margin-top:16px;margin-bottom:0;"></div>
+    </div>
+    <div class="advantages-grid animate">
+      <div class="adv-card">
+        <svg class="adv-icon" viewBox="0 0 40 40" fill="none">
+          <rect x="4" y="8" width="32" height="24" rx="2" stroke="#ab012e" stroke-width="2" fill="none"/>
+          <path d="M4 18h32" stroke="#ab012e" stroke-width="1.5" opacity=".4"/>
+          <rect x="11" y="22" width="7" height="8" rx="1" fill="#c4a35a" opacity=".8"/>
+          <rect x="22" y="22" width="7" height="8" rx="1" fill="#c4a35a" opacity=".5"/>
+          <path d="M11 13h5M22 13h5" stroke="#c4a35a" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h4>Hard Arterial Frontage</h4>
+        <p>Direct frontage on North Walton Boulevard &mdash; a primary north&ndash;south arterial through Bentonville, the city anchored by Walmart&rsquo;s global headquarters. Maximum visibility from day one.</p>
+      </div>
+      <div class="adv-card">
+        <svg class="adv-icon" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="18" r="9" stroke="#ab012e" stroke-width="2" fill="none"/>
+          <circle cx="20" cy="18" r="3.5" fill="#c4a35a" opacity=".7"/>
+          <path d="M20 5v4M20 27v4M5 18h4M27 18h4" stroke="#ab012e" stroke-width="2" stroke-linecap="round"/>
+          <path d="M9 9l2.5 2.5M28 28l2 2M28 8l2-2M9 31l2-2" stroke="#ab012e" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
+        </svg>
+        <h4>Proven Surrounding Demand</h4>
+        <p>Wrapped by mature, established neighborhoods &mdash; Princeton Square, Oxford Gate, and Oakwood &mdash; with infrastructure and top-rated schools in place. This parcel inherits the equity of its surroundings from day one.</p>
+      </div>
+      <div class="adv-card">
+        <svg class="adv-icon" viewBox="0 0 40 40" fill="none">
+          <path d="M6 32c4-8 10-14 18-14s12 6 12 6" stroke="#ab012e" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M12 26c2-4 5-7 9-7" stroke="#c4a35a" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="30" cy="24" r="3.5" stroke="#ab012e" stroke-width="2" fill="none"/>
+          <circle cx="30" cy="24" r="1.5" fill="#c4a35a"/>
+          <path d="M8 16v-7h7" stroke="#c4a35a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M8 16l7-7" stroke="#c4a35a" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <h4>Greenway &amp; I-49 Access</h4>
+        <p>Minutes to the Razorback Regional Greenway and Interstate 49 &mdash; the 40&plusmn;-mile trail and highway spine linking Bentonville, Rogers, and Fayetteville. Greenway adjacency commands a premium in NWA residential markets.</p>
+      </div>
+      <div class="adv-card">
+        <svg class="adv-icon" viewBox="0 0 40 40" fill="none">
+          <rect x="4" y="4" width="32" height="32" rx="2" stroke="#ab012e" stroke-width="2" fill="none"/>
+          <path d="M4 20h32M20 4v32" stroke="#ab012e" stroke-width="1.5" opacity=".3"/>
+          <path d="M12 15l8 7 8-7" stroke="#c4a35a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 26h16" stroke="#c4a35a" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h4>Non-Replenishable Infill Canvas</h4>
+        <p>A 6.5-acre wooded parcel inside Bentonville city limits &mdash; large enough for a master-planned community. Parcels of this size, this close to the city&rsquo;s economic core, are effectively impossible to replicate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY BAND — single image spanning Framework + Concept -->
+<div class="community-band">
+  <img loading="lazy" decoding="async" class="community-band-bg" id="bandBg" src="img/band-render.webp" alt="">
+  <div class="community-band-overlay"></div>
+  <div class="band-top-fade"></div>
+  <div class="band-bottom-fade"></div>
+
+<!-- COTTAGE COURT FRAMEWORK -->
+<section id="framework" class="framework-section">
+  <div class="container">
+    <div class="section-header animate mb-40">
+      <span class="label">Regulatory Framework</span>
+      <h2 style="margin-top:8px;">Bentonville Cottage Court<br>Dwellings &mdash; What Builders Need to Know</h2>
+      <div class="accent-bar" style="margin-top:16px;margin-bottom:20px;"></div>
+      <p style="max-width:680px;">The City of Bentonville formally regulates cottage communities as <strong style="color:var(--gold)">&ldquo;Cottage Court Dwellings&rdquo;</strong> under its Development Code. The framework is purpose-built to enable missing-middle density in compact, walkable infill areas &mdash; exactly the context this site occupies. Here&rsquo;s the regulatory environment a developer enters on day one.</p>
+    </div>
+
+    <div class="cottage-intro-grid animate">
+      <div>
+        <div class="cottage-quote">A code built for<br><em>exactly this site.</em></div>
+        <p>Bentonville&rsquo;s Cottage Court Dwelling ordinance was drafted to encourage the &ldquo;missing middle&rdquo; &mdash; the range of compact, attainable housing types between single-family lots and mid-rise apartments. The North Walton parcel&rsquo;s size, location, and zoning context places it squarely within the target category.</p>
+        <p>The code permits cottage courts by right or through specific zoning designations in compact, walkable districts &mdash; reducing entitlement risk and timeline uncertainty for builders. Courtyard orientation requirements and shared open space mandates align naturally with the village-style masterplan already envisioned for this site.</p>
+        <p>With Bentonville actively seeking to increase housing supply in established neighborhoods, this offering carries less municipal headwind than comparable parcels in other jurisdictions.</p>
+      </div>
+      <div>
+        <div class="regs-grid">
+          <div class="reg-card">
+            <span class="reg-num">4–12</span>
+            <h4>Units Per Court</h4>
+            <p>Each cottage court must include a minimum of 4 and no more than 12 detached structures. The North Walton concept groups homes in courts of four &mdash; the minimum cluster, maximizing flexibility.</p>
+          </div>
+          <div class="reg-card">
+            <span class="reg-num">100%</span>
+            <h4>Courtyard Orientation</h4>
+            <p>Every home must have its primary entrance oriented toward the shared courtyard, which must be clearly visible from the street &mdash; creating a community identity that commands premium pricing.</p>
+          </div>
+          <div class="reg-card">
+            <span class="reg-num">PUD</span>
+            <h4>Planned Unit Development</h4>
+            <p>The PUD framework provides flexibility in lot configuration, setbacks, and shared infrastructure &mdash; enabling the greenway spine and courtyard layout without variance risk on each individual lot.</p>
+          </div>
+          <div class="reg-card">
+            <span class="reg-num">90+</span>
+            <h4>Planned Residences</h4>
+            <p>At 13.8 units per acre, the site comfortably exceeds the minimum density thresholds for cottage court zoning while remaining within the design parameters the city actively encourages.</p>
+          </div>
+        </div>
+        <div class="zoning-bar animate">
+          <svg class="zoning-bar-icon" viewBox="0 0 48 48" fill="none">
+            <rect x="4" y="10" width="40" height="32" rx="3" stroke="#c4a35a" stroke-width="2" fill="none"/>
+            <path d="M4 22h40" stroke="#c4a35a" stroke-width="1.5" opacity=".4"/>
+            <path d="M24 4v6" stroke="#c4a35a" stroke-width="2" stroke-linecap="round"/>
+            <path d="M16 4v6M32 4v6" stroke="#ab012e" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="16" cy="30" r="3" fill="#ab012e" opacity=".7"/>
+            <circle cx="24" cy="30" r="3" fill="#c4a35a" opacity=".7"/>
+            <circle cx="32" cy="30" r="3" fill="#ab012e" opacity=".7"/>
+            <circle cx="16" cy="38" r="3" fill="#c4a35a" opacity=".5"/>
+            <circle cx="24" cy="38" r="3" fill="#ab012e" opacity=".5"/>
+          </svg>
+          <div>
+            <h4>Permitted in Compact &amp; Walkable Zones</h4>
+            <p>Bentonville&rsquo;s code permits cottage courts by right in walkable, infill zoning districts &mdash; reducing the entitlement timeline compared to rezoning or conditional-use-permit processes. The city&rsquo;s Current Planning division actively supports missing-middle density applications in corridors like North Walton Boulevard.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="animate">
+      <div class="text-center mb-24">
+        <span class="label">Typical Entitlement Path</span>
+        <h3 style="margin-top:8px;color:var(--white);">From Acquisition to Shovel-Ready</h3>
+      </div>
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="step-num">1</div>
+          <h4>Site Due Diligence</h4>
+          <p>Survey, geotechnical, civil engineering review &mdash; 60&ndash;90 days concurrent with contract period</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">2</div>
+          <h4>PUD Application</h4>
+          <p>Submit Planned Unit Development application to Bentonville Current Planning &mdash; 30&ndash;45 day review period</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">3</div>
+          <h4>Planning Commission</h4>
+          <p>Public hearing before the Bentonville Planning Commission for PUD approval &mdash; typically 1 meeting cycle</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">4</div>
+          <h4>Final Plat &amp; Permits</h4>
+          <p>Final plat recording, utility design, and building permit submittal &mdash; 60&ndash;90 days to vertical</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEVELOPMENT CONCEPT -->
+<section id="concept" class="concept-section">
+  <div class="container">
+    <div class="section-header animate mb-40">
+      <span class="label">Development Concept</span>
+      <h2 style="color:var(--white);margin-top:8px;">Clusters of Four,<br>Threaded with Green</h2>
+      <div class="accent-bar accent-bar-gold" style="margin-top:16px;margin-bottom:0;"></div>
+    </div>
+    <div class="concept-grid">
+      <div class="animate">
+        <div class="concept-img-wrap">
+          <img loading="lazy" decoding="async" src="img/concept-render.webp" alt="North Walton &mdash; Development Concept Render">
+        </div>
+      </div>
+      <div class="animate">
+        <p>Rather than a conventional grid of lots, the plan distributes homes across the parcel in intimate courts of four. Each cluster shares a landscaped courtyard and a short walk to open space. Retail and commercial anchors the North Walton Boulevard frontage &mdash; neighborhood-serving uses that activate the street edge and generate ground-floor revenue from opening day.</p>
+        <ul class="concept-bullets">
+          <li><strong>Clusters of four</strong> &mdash; courtyard groupings that balance density with privacy, reducing perceived mass while maintaining yield and satisfying Bentonville&rsquo;s cottage court orientation requirement.</li>
+          <li><strong>Greenway spine</strong> &mdash; shared parkland running the full length of the parcel, connecting every court and meeting the city&rsquo;s open space mandate.</li>
+          <li><strong>Bike &amp; pedestrian loop</strong> &mdash; a car-light circuit around the community tying into the regional Razorback Greenway network.</li>
+          <li><strong>Retail &amp; commercial frontage</strong> &mdash; neighborhood-serving space along North Walton, walkable from every residence &mdash; a proven rent-generating anchor in NWA cottage communities.</li>
+          <li><strong>Retention pond</strong> &mdash; stormwater management integrated as an open-space amenity, reducing civil engineering cost while adding community character.</li>
+        </ul>
+        <div class="concept-stats">
+          <div class="cstat"><div class="n">90+</div><div class="d">Planned Residences</div></div>
+          <div class="cstat"><div class="n">13.8/ac</div><div class="d">Density</div></div>
+          <div class="cstat"><div class="n">4</div><div class="d">Homes Per Court</div></div>
+          <div class="cstat"><div class="n">Cottage</div><div class="d">Zoning Type</div></div>
+        </div>
+        <div class="concept-disclaimer">Design follows the City of Bentonville&rsquo;s Cottage Court Dwelling guidelines. Neither the plan nor the concept has been formally approved by the Bentonville Planning Commission. Unit counts are illustrative and subject to survey, geotechnical review, civil engineering, and municipal entitlement. Information believed reliable but not guaranteed &mdash; verify independently.</div>
+      </div>
+    </div>
+  </div>
+</section>
+</div><!-- /.community-band -->
+
+<!-- INVESTMENT THESIS (light) -->
+<section class="section" id="thesis">
+  <div class="container">
+    <div class="section-header text-center animate mb-56">
+      <span class="label">Investment Thesis</span>
+      <h2 style="margin-top:8px;">The Numbers Behind<br>the Opportunity</h2>
+      <div class="accent-bar accent-bar-center" style="margin-top:16px;margin-bottom:16px;"></div>
+      <p style="max-width:620px;margin:0 auto;">At $3,500,000, the acquisition delivers a land cost per planned unit that sits well inside the threshold where NWA cottage development pencils at current absorption prices.</p>
+    </div>
+    <div class="thesis-grid animate">
+      <div>
+        <div class="thesis-quote">Land cost that<br><em>leaves room for margin.</em></div>
+        <p>Northwest Arkansas cottage homes &mdash; the compact, detached, courtyard-oriented product type this site is designed to yield &mdash; are conceived as 1,500&ndash;2,400 sq ft residential units, targeting the mid-$500s per square foot &mdash; a price point strongly supported by recent Bentonville comps. At $38,889 per planned unit, this land acquisition represents just 3.6% of projected gross development value &mdash; a structurally favorable land-to-value position that leaves significant margin for the development stack.</p>
+        <p>Bentonville continues to attract corporate relocation, Walmart supply-chain headquarters, and Walmart-adjacent technology firms at a pace that has sustained home price appreciation above national averages for six consecutive years. Missing-middle product in walkable, greenway-connected locations remains undersupplied relative to demand.</p>
+        
+      </div>
+      <div class="thesis-case">
+        <div class="thesis-item animate">
+          <svg class="thesis-item-icon" viewBox="0 0 36 36" fill="none">
+            <!-- Base rule -->
+            <line x1="3" y1="31" x2="33" y2="31" stroke="#ab012e" stroke-width="1.2" opacity=".25" stroke-linecap="round"/>
+            <!-- Rising bars -->
+            <rect x="4" y="23" width="5" height="8" rx="1" fill="#c4a35a" opacity=".4"/>
+            <rect x="12" y="17" width="5" height="14" rx="1" fill="#c4a35a" opacity=".6"/>
+            <rect x="20" y="11" width="5" height="20" rx="1" fill="#ab012e" opacity=".7"/>
+            <!-- Demand arrow -->
+            <line x1="29" y1="22" x2="29" y2="7" stroke="#ab012e" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M25 11l4-4 4 4" stroke="#ab012e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <h4>Demand Outpaces Supply</h4>
+            <p>Bentonville adds net new corporate jobs faster than its housing stock can respond. Missing-middle product &mdash; specifically the cottage and compact detached typology &mdash; remains the market&rsquo;s most undersupplied segment, with typical absorption well under 90 days for completed product.</p>
+          </div>
+        </div>
+        <div class="thesis-item animate">
+          <svg class="thesis-item-icon" viewBox="0 0 36 36" fill="none">
+            <!-- Shield body -->
+            <path d="M18 3.5 L6 8.5 V17.5 C6 24.5 11.5 30.5 18 33 C24.5 30.5 30 24.5 30 17.5 V8.5 Z"
+                  stroke="#ab012e" stroke-width="2" fill="none" stroke-linejoin="round"/>
+            <!-- Checkmark -->
+            <path d="M12 18.5 l4.5 4.5 7.5-8.5"
+                  stroke="#c4a35a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <h4>Lower Entitlement Risk</h4>
+            <p>Bentonville&rsquo;s Cottage Court Dwelling code provides a clear, by-right pathway in compact walkable zones. No speculative rezoning required &mdash; this site fits an existing, approved framework, reducing timeline and approval risk for developers.</p>
+          </div>
+        </div>
+        <div class="thesis-item animate">
+          <svg class="thesis-item-icon" viewBox="0 0 36 36" fill="none">
+            <!-- Tree canopy -->
+            <path d="M18 5 C13 5 10 9 10 13 C10 17 13 21 18 21 C23 21 26 17 26 13 C26 9 23 5 18 5 Z"
+                  stroke="#ab012e" stroke-width="2" fill="none"/>
+            <!-- Inner foliage hint -->
+            <path d="M14 13 C14 11 16 9.5 18 9.5 S22 11 22 13"
+                  stroke="#c4a35a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity=".85"/>
+            <!-- Trunk -->
+            <line x1="18" y1="21" x2="18" y2="29" stroke="#ab012e" stroke-width="2" stroke-linecap="round"/>
+            <!-- Ground -->
+            <line x1="12" y1="29" x2="24" y2="29" stroke="#ab012e" stroke-width="1.5" stroke-linecap="round" opacity=".35"/>
+            <!-- Value up-arrow (top-right corner) -->
+            <line x1="30" y1="14" x2="30" y2="5" stroke="#c4a35a" stroke-width="2" stroke-linecap="round"/>
+            <path d="M27 8 l3-3 3 3" stroke="#c4a35a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <h4>Greenway-Adjacent Premium</h4>
+            <p>Properties within walking distance of the Razorback Regional Greenway consistently transact at a premium above comparable non-greenway addresses in Bentonville and Rogers. This site&rsquo;s proximity is a structural price floor, not a marketing feature.</p>
+          </div>
+        </div>
+        <div class="thesis-item animate">
+          <svg class="thesis-item-icon" viewBox="0 0 36 36" fill="none">
+            <!-- Building body -->
+            <rect x="5" y="13" width="26" height="20" rx="1.5" stroke="#ab012e" stroke-width="2" fill="none"/>
+            <!-- Roofline / pediment -->
+            <path d="M3 13 L18 4 L33 13" stroke="#ab012e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Floor line -->
+            <line x1="5" y1="22" x2="31" y2="22" stroke="#ab012e" stroke-width="1.2" opacity=".35"/>
+            <!-- Left window -->
+            <rect x="8" y="15" width="6" height="5" rx="1" fill="#c4a35a" opacity=".5"/>
+            <!-- Right window -->
+            <rect x="22" y="15" width="6" height="5" rx="1" fill="#c4a35a" opacity=".5"/>
+            <!-- Door -->
+            <rect x="14" y="25" width="8" height="8" rx="1" fill="#ab012e" opacity=".35"/>
+          </svg>
+          <div>
+            <h4>Retail Revenue Layer</h4>
+            <p>The North Walton Boulevard frontage creates a natural commercial edge &mdash; ground-floor retail and neighborhood-serving uses that generate immediate income upon completion, independent of residential absorption pace.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Investment Metrics — full-width stat bar -->
+    <div class="thesis-metrics">
+          <div class="thesis-metric">
+            <div class="t-num">$38.9K</div>
+            <div class="t-label">Land Cost / Unit</div>
+            <div class="t-note">$3.5M &divide; 90 planned residences</div>
+          </div>
+          <div class="thesis-metric">
+            <div class="t-num">~3.6%</div>
+            <div class="t-label">Land-to-GDV Ratio</div>
+            <div class="t-note">$3.5M land cost against $96M+ GDV</div>
+          </div>
+          <div class="thesis-metric">
+            <div class="t-num">$96M+</div>
+            <div class="t-label">Gross Development Value</div>
+            <div class="t-note">90 units &middot; 1,500&ndash;2,400 SF &middot; ~$550/SF avg</div>
+          </div>
+          <div class="thesis-metric">
+            <div class="t-num">6 yrs</div>
+            <div class="t-label">NWA Price Appreciation Run</div>
+            <div class="t-note">Consecutive years above national avg</div>
+          </div>
+        </div>
+
+  </div>
+</section>
+
+<!-- COMBINED: WHY BUY + BROKER + CTA ───────────────────────────────────── -->
+<div class="final-bg-wrap">
+<div class="why-buy-parallax"></div>
+<div class="why-buy-overlay"></div>
+<section class="why-buy-section" id="contact">
+  <div class="container why-buy-inner">
+
+    <!-- Italic serif tagline — Enclave style -->
+    <div class="buy-tagline">
+      Ninety residences on one of Bentonville's last great infill sites.
+    </div>
+    <p class="buy-tagline-sub">North Walton Boulevard &bull; Bentonville, Arkansas</p>
+
+    <!-- Header -->
+    <div class="section-header text-center animate mb-40">
+      <span class="label">Why This Acquisition</span>
+      <h2 style="color:var(--white);margin-top:8px;">North Walton Boulevard:<br>A Rare Convergence</h2>
+      <div class="accent-bar accent-bar-gold accent-bar-center" style="margin-top:16px;margin-bottom:16px;"></div>
+      <p style="max-width:640px;margin:0 auto;color:rgba(255,255,255,0.82);font-size:17px;">
+        Few infill sites in Northwest Arkansas offer this combination of scale, location, entitlement clarity, and market timing. Here is why serious capital is looking at this parcel.
+      </p>
+    </div>
+
+    <!-- Reason Cards -->
+    <div class="reason-grid">
+
+      <div class="reason-card animate">
+        <svg class="rc-icon" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="18" stroke="#c4a35a" stroke-width="1.5" fill="none"/>
+          <path d="M20 8v12l8 4" stroke="#ab012e" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="20" cy="20" r="2.5" fill="#c4a35a"/>
+        </svg>
+        <span class="rc-num">01</span>
+        <h4>America's Fastest-Growing Market</h4>
+        <p>NWA has grown 34% in population over the last decade, driven by Walmart, Tyson, JB Hunt, and 1,200+ supplier companies. Housing demand is structurally outpacing supply across every price point — and shows no sign of slowing.</p>
+      </div>
+
+      <div class="reason-card animate">
+        <svg class="rc-icon" viewBox="0 0 40 40" fill="none">
+          <rect x="4" y="4" width="32" height="32" rx="3" stroke="#c4a35a" stroke-width="1.5" fill="none"/>
+          <path d="M12 28V20M20 28V14M28 28V10" stroke="#ab012e" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="12" cy="18" r="2" fill="#c4a35a"/>
+          <circle cx="20" cy="12" r="2" fill="#c4a35a"/>
+          <circle cx="28" cy="8" r="2" fill="#c4a35a"/>
+        </svg>
+        <span class="rc-num">02</span>
+        <h4>Irreplaceable Infill Location</h4>
+        <p>6.5 wooded acres inside Bentonville city limits, fronting a primary arterial. This caliber of infill land does not come back to market. The wooded canopy and Greenway proximity deliver natural amenity no raw lot can replicate.</p>
+      </div>
+
+      <div class="reason-card animate">
+        <svg class="rc-icon" viewBox="0 0 40 40" fill="none">
+          <path d="M20 4l4 12h12l-10 8 4 12-10-8-10 8 4-12L4 16h12L20 4z" stroke="#c4a35a" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+          <path d="M15 20l4 4 7-8" stroke="#ab012e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="rc-num">03</span>
+        <h4>Permitted for 90+ Residences</h4>
+        <p>The Cottage Court PUD framework unlocks a density conventional zoning will not allow on 6.5 acres. The entitlement pathway is already defined — dramatically reducing the execution risk developers price into raw land acquisitions.</p>
+      </div>
+
+      <div class="reason-card animate">
+        <svg class="rc-icon" viewBox="0 0 40 40" fill="none">
+          <path d="M8 32c6-12 10-14 12-14s6 2 12 14" stroke="#c4a35a" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <circle cx="20" cy="14" r="6" stroke="#ab012e" stroke-width="1.5" fill="none"/>
+          <circle cx="20" cy="14" r="2.5" fill="#c4a35a"/>
+          <path d="M14 24c2-3 5-5 6-5" stroke="#ab012e" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <h4>Greenway-Adjacent Premium</h4>
+        <p>Properties within walking distance of the Razorback Regional Greenway consistently transact above comparable addresses — through up cycles and down. That premium is structural, not cyclical, because the amenity cannot be moved or replicated.</p>
+      </div>
+
+      <div class="reason-card animate">
+        <svg class="rc-icon" viewBox="0 0 40 40" fill="none">
+          <rect x="4" y="12" width="32" height="24" rx="2" stroke="#c4a35a" stroke-width="1.5" fill="none"/>
+          <path d="M4 20h32" stroke="#ab012e" stroke-width="1.5"/>
+          <path d="M14 6h12M20 6v6" stroke="#c4a35a" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="14" cy="28" r="2" fill="#ab012e"/>
+          <circle cx="20" cy="28" r="2" fill="#c4a35a"/>
+          <circle cx="26" cy="28" r="2" fill="#ab012e"/>
+        </svg>
+        <span class="rc-num">05</span>
+        <h4>Commercial Revenue from Day One</h4>
+        <p>North Walton Boulevard frontage supports ground-floor retail and neighborhood-serving commercial uses. This mixed-use layer generates project income independent of residential absorption pace — a true yield diversification built into the site.</p>
+      </div>
+
+      <div class="reason-card animate">
+        <svg class="rc-icon" viewBox="0 0 40 40" fill="none">
+          <rect x="4" y="20" width="10" height="16" rx="1" stroke="#c4a35a" stroke-width="1.5" fill="none"/>
+          <rect x="15" y="14" width="10" height="22" rx="1" stroke="#ab012e" stroke-width="1.5" fill="none"/>
+          <rect x="26" y="8" width="10" height="28" rx="1" stroke="#c4a35a" stroke-width="1.5" fill="none"/>
+          <path d="M6 20L20 12L34 6" stroke="#ab012e" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="rc-num">06</span>
+        <h4>Lower Cost Per Unit to Build</h4>
+        <p>Clustering four homes around shared courtyards reduces street footage, utility runs, and per-unit infrastructure cost versus conventional subdivision layouts — while delivering the premium product NWA buyers are actively paying above asking for.</p>
+      </div>
+
+    </div><!-- /reason-grid -->
+
+    <hr class="why-buy-divider">
+
+    <!-- Unified Broker + CTA card -->
+    <div class="buy-unified-card animate">
+
+      <!-- Left: Broker -->
+      <div class="buy-unified-left">
+        <img loading="lazy" decoding="async" src="img/broker-headshot.webp" alt="Cameron Torabi — Principal Broker, Mason Capital Group">
+        <div class="buy-broker-info">
+          <span class="buy-unified-label">Exclusive Listing Broker</span>
+          <h3 class="buy-unified-name">Cameron Torabi</h3>
+          <span class="broker-title">Principal Broker &mdash; Mason Capital Group</span>
+          <p>The North Walton Boulevard parcel is one of the most compelling infill development opportunities in Northwest Arkansas &mdash; 6.5 wooded acres inside Bentonville city limits, permitted for ninety-plus residences under a Cottage Court PUD framework, with Greenway proximity and boulevard commercial frontage that developers cannot manufacture elsewhere.</p>
+          <div class="buy-broker-contacts">
+            <a href="tel:4799253333">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z" stroke="#c4a35a" stroke-width="1.8" fill="none"/></svg>
+              (479) 925-3333
+            </a>
+            <a href="mailto:Info@MasonCapitalGroup.com">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="2" stroke="#c4a35a" stroke-width="1.8" fill="none"/><path d="M2 8l10 7 10-7" stroke="#c4a35a" stroke-width="1.8" stroke-linecap="round"/></svg>
+              Info@MasonCapitalGroup.com
+            </a>
+            <a href="https://www.masoncapitalgroup.com" target="_blank">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#c4a35a" stroke-width="1.8" fill="none"/><path d="M2 12h20M12 2c-3 4-3 14 0 20M12 2c3 4 3 14 0 20" stroke="#c4a35a" stroke-width="1.8" stroke-linecap="round"/></svg>
+              MasonCapitalGroup.com
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="buy-unified-divider"></div>
+
+      <!-- Right: CTA -->
+      <div class="buy-unified-right">
+        <span class="buy-unified-label">Available Exclusively Through MCG</span>
+        <h2 class="buy-unified-cta-h">Request the Full<br>Investment Package</h2>
+        <p>Offering memorandum, site survey, Cottage Court entitlement documentation, development pro forma, and site tour available upon request. Contact our team to begin the conversation.</p>
+        <div class="cta-buttons" style="flex-direction:column;align-items:stretch;margin-top:24px;">
+          <a href="tel:4799253333" class="btn btn-navy">Call (479) 925-3333</a>
+          <a href="mailto:Info@MasonCapitalGroup.com?subject=North Walton Boulevard — Investment Inquiry" class="btn btn-outline">Request Investment Package</a>
+        </div>
+        <p class="buy-unified-license">AR RE License #PB00056565 &middot; Mason Capital Group</p>
+      </div>
+
+    </div><!-- /buy-unified-card -->
+
+  </div><!-- /why-buy-inner -->
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <a href="https://www.masoncapitalgroup.com" target="_blank"><img loading="lazy" decoding="async" src="img/mcg-logo-horizontal-white.webp" alt="Mason Capital Group"></a>
+  <p>Mason Capital Group &middot; Real Estate Investment &amp; Advisory &middot; AR RE License #PB00056565</p>
+  <p style="margin-top:8px;">Design and concept follow the City of Bentonville&rsquo;s Cottage Court Dwelling guidelines under the Bentonville Development Code. Neither the plan nor the concept has been formally approved by the Bentonville Planning Commission or any other municipal authority. Concept, unit counts, entitlement timelines, and financial projections are illustrative and subject to survey, geotechnical review, civil engineering, and municipal entitlement. Gross development value and investment metrics are estimates based on current market conditions and are not guaranteed. Information believed reliable but not guaranteed &mdash; verify independently. Not an offer where prohibited.</p>
+  <p style="margin-top:16px;">&copy; 2026 Mason Capital Group. All rights reserved.</p>
+</footer>
+</div><!-- /.final-bg-wrap -->
+
+<script>
+// Mobile nav toggle
+document.getElementById('navToggle').addEventListener('click', function() {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(function(a) {
+  a.addEventListener('click', function() { document.getElementById('navLinks').classList.remove('open'); });
+});
+
+// Scroll reveal — when inside an iframe the outer page scrolls so
+// IntersectionObserver never fires; make everything visible immediately.
+if (window.self !== window.top) {
+  document.querySelectorAll('.animate').forEach(function(el) {
+    el.classList.add('visible');
+  });
+
+  // ─── Nav setup ────────────────────────────────────────────
+  // Position presentation nav below the MCG Webflow global nav (fixed, 72px) and
+  // remove its opaque background so the hero image shows through — matching the
+  // Enclave design where the nav floats transparently over the hero background image.
+  var navEl = document.querySelector('.nav');
+  if (navEl) {
+    navEl.style.top = '72px';
+    navEl.style.background = 'transparent';
+    navEl.style.backdropFilter = 'none';
+    navEl.style.webkitBackdropFilter = 'none';
+    navEl.style.borderBottom = 'none';
+    var navStyle = document.createElement('style');
+    navStyle.textContent = [
+      '.nav-links a { color: rgba(255,255,255,0.9) !important; text-shadow: 0 1px 4px rgba(0,0,0,0.7); }',
+      '.nav-links a:hover { color: var(--gold) !important; }',
+      '@media(max-width:860px){.nav-links{top:136px !important; background:rgba(22,22,42,0.95) !important; backdrop-filter:blur(12px) !important;}}'
+    ].join('\n');
+    document.head.appendChild(navStyle);
+  }
+
+  // ─── Background-attachment: fixed fix ────────────────────────────────────────
+  // In the ~10000px-tall iframe, background-attachment:fixed positions the image
+  // relative to the full iframe height (not the screen), causing extreme zoom and
+  // making mcg-branded-render.jpg appear twice (why-buy section + footer). Force
+  // scroll immediately — CDN may not have propagated the committed CSS fix yet.
+  var whyParallax = document.querySelector('.why-buy-parallax');
+  if (whyParallax) {
+    whyParallax.style.backgroundAttachment = 'scroll';
+    whyParallax.style.inset = '0';
+    whyParallax.style.backgroundPosition = 'center 30%';
+  }
+  var fxStyle = document.createElement('style');
+  fxStyle.textContent = '.footer::before{background-attachment:scroll!important;background-position:center 30%!important;inset:0!important;}';
+  document.head.appendChild(fxStyle);
+
+  // ─── Hero sizing ───────────────────────────────────────────────────────
+  var heroEl = document.querySelector('.hero');
+  if (heroEl) {
+    var screenH = window.screen.availHeight || window.screen.height || 900;
+    var heroH = Math.max(720, screenH - 180);
+    heroEl.style.minHeight = heroH + 'px';
+    heroEl.style.paddingTop = '156px';
+  }
+
+  // ─── Parent messages ──────────────────────────────────────────────────
+  var bandBg = document.getElementById('bandBg');
+  var bandEl = bandBg && bandBg.closest('.community-band');
+
+  window.addEventListener('message', function(e) {
+    if (!e.data) return;
+
+    // Exact viewport height from parent → resize hero precisely
+    if (e.data.type === 'parentViewportHeight' && heroEl) {
+      var vph = e.data.height;
+      heroEl.style.minHeight = Math.max(720, vph - 136) + 'px';
+      setTimeout(reportHeight, 50);
+    }
+
+    // Parent scroll position → drive bandBg parallax (restores effect in embedded mode)
+    if (e.data.type === 'parentScroll' && bandBg && bandEl) {
+      var scrollY = e.data.scrollY;
+      var bandTop = bandEl.offsetTop;
+      var delta = (scrollY - bandTop) * 0.40;
+      bandBg.style.transform = 'translateY(' + delta + 'px)';
+    }
+  });
+
+  // ─── Height reporting ───────────────────────────────────────────────────
+  // scrollHeight is more reliable than offsetHeight in embedded iframe contexts.
+  // Fire on multiple paths — the load event can race with browser cache.
+  function reportHeight() {
+    // document.documentElement.scrollHeight equals the iframe viewport height (25000px)
+    // inside a fixed-height iframe — omit it; use body measurements only.
+    var h = Math.max(
+      document.body.scrollHeight || 0,
+      document.body.offsetHeight || 0
+    );
+    if (!h || h < 500) {
+      var last = document.body.lastElementChild;
+      if (last) {
+        var r = last.getBoundingClientRect();
+        h = Math.ceil(r.bottom + window.pageYOffset) + 20;
+      }
+    }
+    if (h > 100) {
+      window.parent.postMessage({ type: 'listingHeight', height: h }, '*');
+    }
+  }
+  // Absolute timeouts: fire regardless of load event (handles cache-race edge case)
+  setTimeout(reportHeight, 300);
+  setTimeout(reportHeight, 800);
+  setTimeout(reportHeight, 2000);
+  // Load event: additional signal covering late-loading images
+  window.addEventListener('load', function() {
+    reportHeight();
+    setTimeout(reportHeight, 500);
+  });
+} else {
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.animate').forEach(function(el) { observer.observe(el); });
+}
+
+// Active nav highlight
+var sections = document.querySelectorAll('section[id]');
+var navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', function() {
+  var current = '';
+  sections.forEach(function(s) { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+  navLinks.forEach(function(a) {
+    a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold)' : '';
+  });
+});
+</script>
+
+<script>
+(function() {
+  // Parallax requires the window to scroll. Inside an iframe the parent scrolls,
+  // not window, so window.pageYOffset is always 0 — the initial onScroll() call
+  // would shift the image ~1000px off-screen. Disable entirely in iframe mode.
+  if (window.self !== window.top) return;
+
+  var bg = document.getElementById('bandBg');
+  var band = bg && bg.closest('.community-band');
+  if (!bg || !band) return;
+
+  function onScroll() {
+    var scrollY = window.pageYOffset;
+    var bandTop = band.offsetTop;
+    var delta = (scrollY - bandTop) * 0.40;
+    bg.style.transform = 'translateY(' + delta + 'px)';
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+
+<!-- MCG-IP-NOTICE v1 -->
+<div id="mcg-ip-notice" style="background:#1a2744;color:#cfd6e4;font-family:Lato,Arial,sans-serif;font-size:10.5px;line-height:1.65;padding:16px 26px;text-align:left;"><strong style="color:#ffffff;letter-spacing:.4px;">© 2026 Mason Capital Group. All Rights Reserved.</strong><br>This material — including all concepts, strategies, analyses, designs, formats, functionality, and ideas contained or embodied herein — is the proprietary intellectual property of Mason Capital Group (&quot;MCG&quot;) and is furnished solely for the recipient&rsquo;s evaluation. No part of this material may be used, reproduced, distributed, disclosed, or implemented, in whole or in part, directly or indirectly, or through any third party, without the prior written consent of MCG. Unauthorized use — including implementation of any concept, strategy, or development plan contained herein through another broker, builder, developer, or other party — is strictly prohibited. Review or acceptance of this material constitutes acknowledgment of these terms.</div>
+
 </div>
-
-
 <script>
 (function(){
   /* ── CONFIG ── */
-  var PRES_URL='https://torabic.github.io/mcg-listings/presentations/north-walton-blvd/index.html';
   var ENGAGE_HOOK='https://hook.us2.make.com/jsmmjd4g82qy644ixstrhgmy8h476rvm'; /* MCG Page Engagement -> Airtable Visits */
   var NDA_HOOK='https://hook.us2.make.com/a9c1k4grrtsfef9ngyk7x687vp5uwfd5';    /* NDA Acceptance -> Airtable Disclosure Acceptances */
   var PAGE='north-walton-krishna';
@@ -200,16 +1824,15 @@ html,body{height:100%;font-family:'Lato',sans-serif;background:var(--bg);color:v
     fetch(url,{method:'POST',mode:'no-cors',body:body,keepalive:true}).catch(function(){});
   }
 
-  /* ── Height relay to Webflow parent (parent listens for type:'listingHeight') ── */
+  /* ── Height reporting to Webflow parent (listens for type:'listingHeight') ── */
   var presShown=false;
-  function sendHeight(h){ if(window.parent!==window) window.parent.postMessage({type:'listingHeight',height:Math.round(h)},'*'); }
-  function gateHeight(){
-    var g=document.querySelector('.gate:not([style*="display:none"]) .gate-card')||document.querySelector('.gate-card');
-    return Math.max((g?g.offsetHeight:700)+200, 820);
+  function sendHeight(){
+    var h=Math.max(document.body.scrollHeight||0,document.body.offsetHeight||0);
+    if(window.parent!==window&&h>100) window.parent.postMessage({type:'listingHeight',height:h},'*');
   }
-  function syncGateHeight(){ if(!presShown) sendHeight(gateHeight()); }
-  window.addEventListener('load',syncGateHeight); setTimeout(syncGateHeight,50); window.addEventListener('resize',syncGateHeight);
-
+  if(window.ResizeObserver){ new ResizeObserver(sendHeight).observe(document.body); }
+  window.addEventListener('load',sendHeight); setTimeout(sendHeight,50);
+  function syncGateHeight(){ sendHeight(); }
   /* ── ENGAGEMENT TRACKING (one Airtable row per visit, upserted) ── */
   var vid=ls(VID_KEY); if(!vid){vid=rid(10);ls(VID_KEY,vid)}
   var visit=rid(10), started=new Date().toISOString(), activeMs=0, lastTick=Date.now(), count=0, log=[];
@@ -242,6 +1865,7 @@ html,body{height:100%;font-family:'Lato',sans-serif;background:var(--bg);color:v
     track('Opened page · returning signer ('+saved.name+'), ref '+saved.id);
     showPresentation();
   } else {
+    document.documentElement.classList.remove('nwk-signed');
     track('Opened page · access code screen');
   }
 
@@ -252,11 +1876,11 @@ html,body{height:100%;font-family:'Lato',sans-serif;background:var(--bg);color:v
   window.checkPassword=function(){
     if(pwd.value.trim()==='NWalton2026'){
       track('Access code accepted');
-      document.getElementById('passwordGate').classList.add('hidden');
+      document.getElementById('passwordGate').classList.add('nwk-hidden');
       setTimeout(function(){
         document.getElementById('passwordGate').style.display='none';
-        document.getElementById('ndaGate').style.display='flex';
-        setTimeout(function(){document.getElementById('ndaGate').classList.remove('hidden');syncGateHeight();},50);
+        document.getElementById('ndaGate').style.display='flex';syncGateHeight();
+        setTimeout(function(){document.getElementById('ndaGate').classList.remove('nwk-hidden');syncGateHeight();},50);
         track('NDA & Compensation Agreement displayed');
       },500);
     } else {
@@ -285,37 +1909,28 @@ html,body{height:100%;font-family:'Lato',sans-serif;background:var(--bg);color:v
       ua:navigator.userAgent.replace(/["\\\r\n]/g,'').slice(0,400),ct:ct,test:TEST});
     ls(SIGN_KEY,JSON.stringify({id:id,name:name,ct:ct,ver:VER}));
     track('SIGNED NDA & Compensation Agreement as '+name+', ref '+id);
-    document.getElementById('ndaGate').classList.add('hidden');
+    document.getElementById('ndaGate').classList.add('nwk-hidden');
     setTimeout(function(){document.getElementById('ndaGate').style.display='none';showPresentation();},500);
   };
 
-  /* ── PRESENTATION ── */
+  /* ── PRESENTATION (same page, revealed after signing) ── */
   function showPresentation(){
-    presShown=true;
-    document.getElementById('presentation').style.display='block';
-    var iframe=document.getElementById('presFrame');
-    iframe.src=PRES_URL;
-    sendHeight(window.innerHeight>500?window.innerHeight:900);
-    window.addEventListener('message',function(e){
-      var d=e.data||{};
-      if(e.source===iframe.contentWindow&&(d.type==='listingHeight'||d.type==='garmanHeight')&&d.height>100){
-        iframe.style.minHeight='0'; iframe.style.height=d.height+'px'; sendHeight(d.height);
-      } else if(e.source===window.parent&&d.type==='parentScroll'&&iframe.contentWindow){
-        iframe.contentWindow.postMessage(d,'*');
-      }
-    });
+    if(presShown)return; presShown=true;
+    document.documentElement.classList.add('nwk-signed');
+    ['passwordGate','ndaGate'].forEach(function(id){var g=document.getElementById(id);if(g)g.style.display='none'});
+    document.getElementById('nwkPres').style.display='block';
+    if(window.parent!==window){ try{window.parent.postMessage({type:'nwkScrollTop'},'*')}catch(e){} }
+    sendHeight(); setTimeout(sendHeight,300); setTimeout(sendHeight,1500);
     track('Presentation opened');
-    /* scroll-depth milestones, reported by the parent page's scroll relay */
     var marks={25:0,50:0,75:0,100:0};
     window.addEventListener('message',function(e){
-      var d=e.data||{}; if(e.source!==window.parent||d.type!=='parentScroll')return;
-      var h=parseFloat(iframe.style.height)||0; if(h<1000)return;
+      var d=e.data||{}; if(d.type!=='parentScroll')return;
+      var h=document.body.scrollHeight; if(h<1500)return;
       var pct=Math.min(100,Math.round((d.scrollY+900)/h*100));
       [25,50,75,100].forEach(function(m){ if(pct>=m&&!marks[m]){marks[m]=1;track('Scrolled '+m+'% of presentation')} });
     });
   }
 })();
 </script>
-
 </body>
 </html>
