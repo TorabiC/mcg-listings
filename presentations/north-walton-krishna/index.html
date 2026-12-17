@@ -2151,7 +2151,7 @@ window.addEventListener('scroll', function() {
     tag('.label,.buy-unified-label,.broker-title,.aerial-caption,.concept-disclaimer,.t-note,.concept-bullets li,.cta-buttons>*,.buy-broker-contacts>*','up');
     tag('section p,.section-header>*,.animate','up');
     root.querySelectorAll(CARDS).forEach(function(c){c.querySelectorAll('[data-sx~="up"],[data-sx~="split"]').forEach(function(x){x.removeAttribute('data-sx')})});
-    root.querySelectorAll('.section-dark,.concept-section').forEach(function(s){ if(!s.getAttribute('data-sx'))s.setAttribute('data-sx','spotlight'); });
+    root.querySelectorAll('.section-dark').forEach(function(s){ if(!s.getAttribute('data-sx')&&!s.closest('.community-band'))s.setAttribute('data-sx','spotlight'); });
     /* counts on elements that also reveal need both effects */
     root.querySelectorAll('[data-sx="count"]').forEach(function(el){ var card=el.closest(CARDS); if(!card&&!el.closest('.hero'))el.setAttribute('data-sx','count up'); });
 
