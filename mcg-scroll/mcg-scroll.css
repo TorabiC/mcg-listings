@@ -1,0 +1,45 @@
+/* MCG Scroll v1 — scroll-experience effects for Mason Capital Group pages.
+   Brand: navy #16162a · crimson #ab012e · gold #c4a35a. Transforms/opacity only. */
+[data-sx]{--sx-d:0ms}
+/* one-shot reveals */
+[data-sx~="reveal"],[data-sx~="up"],[data-sx~="left"],[data-sx~="right"],[data-sx~="scale"],[data-sx~="blur"],[data-sx~="tilt"]{
+  opacity:0;transition:opacity .9s cubic-bezier(.2,.65,.25,1) var(--sx-d),transform 1s cubic-bezier(.16,.84,.24,1) var(--sx-d),filter 1s ease var(--sx-d);will-change:opacity,transform}
+[data-sx~="reveal"],[data-sx~="up"]{transform:translate3d(0,42px,0)}
+[data-sx~="left"]{transform:translate3d(-60px,0,0)}
+[data-sx~="right"]{transform:translate3d(60px,0,0)}
+[data-sx~="scale"]{transform:scale(.88)}
+[data-sx~="blur"]{filter:blur(14px);transform:translate3d(0,20px,0)}
+[data-sx~="tilt"]{transform:perspective(900px) rotateX(22deg) translate3d(0,60px,0);transform-origin:50% 100%}
+[data-sx].sx-in{opacity:1;transform:none;filter:none}
+/* split headline: words rise out of a mask */
+.sx-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.sx-w>span{display:inline-block;transform:translate3d(0,110%,0) rotate(4deg);transition:transform 1s cubic-bezier(.16,.84,.24,1);transition-delay:calc(var(--sx-d) + var(--i)*70ms)}
+[data-sx~="split"].sx-in .sx-w>span{transform:none}
+/* line draw (dividers / accent bars) */
+[data-sx~="draw"]{transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s cubic-bezier(.65,0,.35,1) var(--sx-d)}
+[data-sx~="draw"].sx-center{transform-origin:50% 50%}
+[data-sx~="draw"].sx-in{transform:scaleX(1)}
+/* image wipe */
+[data-sx~="wipe"]{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s cubic-bezier(.65,0,.35,1) var(--sx-d)}
+[data-sx~="wipe"].sx-in{clip-path:inset(0 0 0 0)}
+[data-sx~="curtain"]{position:relative}
+[data-sx~="curtain"]::after{content:'';position:absolute;inset:0;background:#c4a35a;transform-origin:100% 50%;transition:transform 1.1s cubic-bezier(.77,0,.18,1) calc(var(--sx-d) + .15s);z-index:2;pointer-events:none}
+[data-sx~="curtain"].sx-in::after{transform:scaleX(0)}
+/* scrubbed word highlight */
+.sx-hl{transition:opacity .25s linear,color .25s linear}
+/* hover tilt + spotlight */
+[data-sx~="hover-tilt"].sx-done{transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.65,.25,1),box-shadow .45s,background .3s,border-color .3s}
+[data-sx~="hover-tilt"].sx-done:hover{box-shadow:0 30px 60px -22px rgba(0,0,0,.45)}
+[data-sx~="spotlight"]{position:relative;isolation:isolate}
+[data-sx~="spotlight"]::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;opacity:var(--sx-so,0);transition:opacity .4s;
+  mix-blend-mode:screen;background:radial-gradient(560px circle at var(--sx-mx,50%) var(--sx-my,50%),rgba(196,163,90,.18),transparent 62%)}
+/* scroll-linked marquee band */
+.sx-marquee{overflow:hidden;white-space:nowrap;background:#16162a;border-top:1px solid rgba(196,163,90,.35);border-bottom:1px solid rgba(196,163,90,.35);padding:22px 0}
+.sx-marquee-track{display:inline-flex;gap:56px;will-change:transform;font:700 13px/1 Lato,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.88)}
+.sx-marquee-track b{font:400 30px/1 'Playfair Display',serif;letter-spacing:0;color:#c4a35a;margin-right:12px;text-transform:none}
+.sx-marquee-track i{color:#ab012e;font-style:normal}
+@media (prefers-reduced-motion: reduce){
+  [data-sx]{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important;transition:none!important}
+  [data-sx~="curtain"]::after{display:none}
+  .sx-w>span{transform:none!important;transition:none!important}
+}

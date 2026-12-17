@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>MCG Scroll Lab — Effect Showcase | Mason Capital Group</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../presentations/north-walton-krishna/img/hero-watercolor.webp">
+<link rel="stylesheet" href="mcg-scroll.css">
+<style>
+:root{--navy:#16162a;--navy2:#1a2744;--crimson:#ab012e;--gold:#c4a35a;--ink:#1d1d2b;--paper:#f7f5f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Lato,sans-serif;color:var(--ink);background:var(--paper);overflow-x:hidden}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:700;line-height:1.08}
+em{color:var(--crimson);font-style:italic}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.tag{display:inline-flex;gap:10px;align-items:center;font:900 10px/1 Lato;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.tag code{font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:0;text-transform:none;background:rgba(196,163,90,.14);color:#8a6d2a;padding:5px 8px;border-radius:3px}
+.dark .tag code{color:var(--gold)}
+.note{font-size:14px;line-height:1.7;color:#6b6b7a;max-width:560px;margin-top:14px}
+.dark{background:var(--navy);color:#e9e6df}.dark .note{color:#a3a3b8}
+section{padding:140px 0;position:relative}
+.bar{height:3px;width:120px;background:linear-gradient(90deg,var(--gold),var(--crimson));margin:26px 0}
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:flex-end;padding:0 0 110px;overflow:hidden;background:var(--navy);color:#fff}
+.hero-bg{position:absolute;inset:-12% 0;background:url(../presentations/north-walton-krishna/img/hero-watercolor.webp) center/cover}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,22,42,.55),rgba(22,22,42,.25) 40%,rgba(22,22,42,.92))}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:clamp(48px,8vw,112px)}
+.hero p{font-size:18px;max-width:560px;margin-top:22px;color:rgba(255,255,255,.85);line-height:1.6}
+.scrollhint{position:absolute;left:50%;bottom:30px;z-index:2;transform:translateX(-50%);font:700 10px/1 Lato;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+.scrollhint:after{content:'';display:block;width:1px;height:46px;margin:12px auto 0;background:linear-gradient(var(--gold),transparent);animation:hint 1.8s ease-in-out infinite}
+@keyframes hint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* grids */
+.split2{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.img-frame{border-radius:4px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 40px 80px -40px rgba(0,0,0,.5)}
+.img-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:50px}
+.card{background:#fff;border:1px solid #e6e1d6;border-top:3px solid var(--gold);padding:30px 26px;border-radius:4px}
+.dark .card{background:rgba(255,255,255,.04);border-color:rgba(196,163,90,.25)}
+.card .n{font:700 44px/1 'Playfair Display';color:var(--crimson)}
+.dark .card .n{color:var(--gold)}
+.card .l{font:900 10px/1.4 Lato;letter-spacing:.2em;text-transform:uppercase;color:#8b8b99;margin-top:12px}
+.quote{font:400 clamp(26px,3.4vw,44px)/1.35 'Playfair Display';max-width:980px}
+.layers{height:560px;position:relative;overflow:hidden;border-radius:4px;background:var(--navy2)}
+.layers img{position:absolute;left:0;width:100%;height:130%;top:-15%;object-fit:cover;opacity:.9}
+.layers .float{position:absolute;right:8%;top:30%;width:38%;height:auto;top:auto;bottom:12%;border:6px solid #fff;box-shadow:0 30px 60px rgba(0,0,0,.45);opacity:1}
+.layers h3{position:absolute;left:8%;top:18%;color:#fff;font-size:clamp(30px,4vw,56px);z-index:3;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.cta{text-align:center}
+.btn{display:inline-block;margin-top:34px;background:var(--crimson);color:#fff;text-decoration:none;font:900 12px/1 Lato;letter-spacing:.2em;text-transform:uppercase;padding:20px 36px;border-radius:2px}
+pre{background:#0f0f1d;color:#e9e6df;padding:26px;border-radius:4px;overflow:auto;font:13px/1.7 ui-monospace,Menlo,monospace;margin-top:30px;border-left:3px solid var(--gold)}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.legend div{background:#fff;border:1px solid #e6e1d6;padding:18px;border-radius:4px;font-size:13px;line-height:1.55}
+.legend b{display:block;font:700 12px ui-monospace,Menlo,monospace;color:var(--crimson);margin-bottom:6px}
+#prog{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--crimson));transform-origin:0 50%;transform:scaleX(0);z-index:99}
+@media(max-width:900px){.split2,.cards,.legend{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}section{padding:90px 0}}
+</style>
+</head>
+<body data-sx-auto>
+<div id="prog"></div>
+
+<!-- 1. HERO: parallax background + split headline + blur intro -->
+<header class="hero">
+  <div class="hero-bg" data-sx="parallax" data-sx-speed="0.35"></div>
+  <div class="wrap">
+    <div class="tag" data-sx="up">MCG Scroll Lab <code>parallax · split · blur</code></div>
+    <h1 data-sx="split">Every scroll,<br><em>a reveal.</em></h1>
+    <p data-sx="blur" style="--sx-d:500ms">A showcase of the scroll-driven effects available for masoncapitalgroup.com. Each section below demonstrates one effect, labeled with the attribute that turns it on.</p>
+  </div>
+  <div class="scrollhint">Scroll</div>
+</header>
+
+<!-- 2. Split headline + draw line -->
+<section>
+  <div class="wrap">
+    <div class="tag" data-sx="up">01 · Headline <code>data-sx="split"</code> + <code>data-sx="draw"</code></div>
+    <h2 data-sx="split" style="font-size:clamp(40px,5.6vw,76px)">A village in<br><em>the tree line.</em></h2>
+    <div class="bar" data-sx="draw" style="--sx-d:400ms"></div>
+    <p class="note" data-sx="up" style="--sx-d:500ms">Words rise out of an invisible mask one after another, then a brand rule draws itself in. Best for section headlines — the single most noticeable upgrade with the smallest risk.</p>
+  </div>
+</section>
+
+<!-- 3. Image wipe + zoom-out on scroll -->
+<section class="dark" data-sx="spotlight">
+  <div class="wrap split2">
+    <div>
+      <div class="tag" data-sx="up">02 · Imagery <code>wipe</code> + <code>zoom</code></div>
+      <h2 data-sx="split" style="font-size:clamp(34px,4.4vw,58px)">Images that <em>arrive.</em></h2>
+      <p class="note" data-sx="up" style="--sx-d:300ms">The photo wipes open from top to bottom, then slowly settles from 118% to 100% as you scroll past it — a scroll-linked “Ken Burns.” This dark section also carries <code style="color:var(--gold)">spotlight</code>: move your mouse across it.</p>
+    </div>
+    <div class="img-frame" data-sx="wipe"><img src="../presentations/north-walton-krishna/img/opportunity-aerial.webp" alt="" data-sx="zoom" data-sx-speed="0.18" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- 4. Curtain reveal -->
+<section>
+  <div class="wrap split2">
+    <div class="img-frame" data-sx="curtain"><img src="../presentations/north-walton-krishna/img/concept-render.webp" alt="" loading="lazy"></div>
+    <div>
+      <div class="tag" data-sx="up">03 · Imagery alt <code>data-sx="curtain"</code></div>
+      <h2 data-sx="split" style="font-size:clamp(34px,4.4vw,58px)">The gold <em>curtain.</em></h2>
+      <p class="note" data-sx="up" style="--sx-d:300ms">A brand-gold panel slides away to unveil the image. More theatrical than the wipe — good for a single signature image per page (listing hero, featured property).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Cards: 3D tilt-in + count-up + hover tilt -->
+<section class="dark">
+  <div class="wrap">
+    <div class="tag" data-sx="up">04 · Stats <code>tilt</code> + <code>count</code> + <code>hover-tilt</code></div>
+    <h2 data-sx="split" style="font-size:clamp(34px,4.4vw,58px)">Numbers that <em>land.</em></h2>
+    <div class="cards" data-sx-stagger="120">
+      <div class="card" data-sx="tilt hover-tilt"><div class="n" data-sx="count">6.5±</div><div class="l">Acres</div></div>
+      <div class="card" data-sx="tilt hover-tilt"><div class="n" data-sx="count">90+</div><div class="l">Planned residences</div></div>
+      <div class="card" data-sx="tilt hover-tilt"><div class="n" data-sx="count">13.8</div><div class="l">Units per acre</div></div>
+      <div class="card" data-sx="tilt hover-tilt"><div class="n" data-sx="count">$3,500,000</div><div class="l">Offering price</div></div>
+    </div>
+    <p class="note" data-sx="up" style="margin-top:30px">Cards swing up from a 3D tilt with a stagger, numbers count up, and on desktop each card follows the cursor. Ideal for market-update stats, track-record figures and listing specs.</p>
+  </div>
+</section>
+
+<!-- 6. Scroll-linked marquee -->
+<div class="sx-marquee">
+  <div class="sx-marquee-track" data-sx="drift" data-sx-speed="0.5">
+    <span><b>$2.4B+</b> Transaction activity <i>✦</i></span><span><b>30+</b> Years in Northwest Arkansas <i>✦</i></span>
+    <span><b>Bentonville</b> Rogers · Fayetteville <i>✦</i></span><span><b>Brokerage</b> Development · Advisory <i>✦</i></span>
+    <span><b>$2.4B+</b> Transaction activity <i>✦</i></span><span><b>30+</b> Years in Northwest Arkansas <i>✦</i></span>
+    <span><b>Bentonville</b> Rogers · Fayetteville <i>✦</i></span><span><b>Brokerage</b> Development · Advisory <i>✦</i></span>
+  </div>
+</div>
+<section style="padding:60px 0 0"><div class="wrap"><div class="tag">05 · Band above <code>data-sx="drift"</code></div><p class="note">The credentials ribbon slides sideways only as fast as you scroll — reverse your scroll and it reverses. No autoplay, no hijacking.</p></div></section>
+
+<!-- 7. Word-by-word highlight -->
+<section>
+  <div class="wrap">
+    <div class="tag" data-sx="up">06 · Statement <code>data-sx="highlight"</code></div>
+    <p class="quote" data-sx="highlight">Mason Capital Group positions every client as a portfolio, not a transaction — pairing three decades of Northwest Arkansas expertise with institutional discipline at every stage of the deal.</p>
+    <p class="note">Words light up in step with your scroll. Use once per page for a brand statement or the core investment thesis.</p>
+  </div>
+</section>
+
+<!-- 8. Layered parallax depth -->
+<section class="dark">
+  <div class="wrap">
+    <div class="tag" data-sx="up">07 · Depth <code>parallax</code> at different speeds</div>
+    <div class="layers">
+      <img src="../presentations/north-walton-krishna/img/band-render.webp" alt="" data-sx="parallax" data-sx-speed="0.25" loading="lazy">
+      <h3 data-sx="parallax" data-sx-speed="-0.15">Built for the<br><em style="color:var(--gold)">next decade.</em></h3>
+      <img class="float" src="../presentations/north-walton-krishna/img/mcg-branded-render.webp" alt="" data-sx="parallax" data-sx-speed="-0.45" loading="lazy">
+    </div>
+    <p class="note" style="margin-top:24px">Background, headline and floating image move at three different speeds, creating real depth (skill guideline: background 0.2×, foreground 1×, floating 1.2×). Parallax is automatically disabled on phones.</p>
+  </div>
+</section>
+
+<!-- 9. Reveal directions -->
+<section>
+  <div class="wrap">
+    <div class="tag" data-sx="up">08 · Reveal variants</div>
+    <div class="legend" data-sx-stagger="110">
+      <div data-sx="up"><b>up / reveal</b>Fade + rise. The workhorse for paragraphs and blocks.</div>
+      <div data-sx="left"><b>left</b>Slides in from the left — pair with a right-hand image.</div>
+      <div data-sx="right"><b>right</b>Slides in from the right.</div>
+      <div data-sx="scale"><b>scale</b>Grows into place — buttons, badges, logos.</div>
+      <div data-sx="blur"><b>blur</b>Focuses in from a soft blur — premium intros.</div>
+      <div data-sx="tilt"><b>tilt</b>3D swing-up — cards and tiles.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. CTA -->
+<section class="dark cta" data-sx="spotlight">
+  <div class="wrap">
+    <div class="tag" data-sx="up">09 · Close</div>
+    <h2 data-sx="split" style="font-size:clamp(38px,5vw,68px)">Ready to put this<br><em>on the site?</em></h2>
+    <a class="btn" href="#install" data-sx="scale" style="--sx-d:500ms">See install snippet</a>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <div class="tag">Install on any Webflow page (page-level custom code)</div>
+    <h2 style="font-size:40px">Three lines, then tag elements.</h2>
+<pre>&lt;!-- Page settings → Before &lt;/body&gt; --&gt;
+&lt;link rel="stylesheet" href="https://torabic.github.io/mcg-listings/mcg-scroll/mcg-scroll.css"&gt;
+&lt;script src="https://torabic.github.io/mcg-listings/mcg-scroll/mcg-scroll.js"&gt;&lt;/script&gt;
+&lt;script&gt;MCGScroll.create({source:'window'}).start();&lt;/script&gt;
+
+&lt;!-- Then in the Designer, add a custom attribute to any element: --&gt;
+data-sx = "split"            headline words rise
+data-sx = "wipe" / "curtain" image reveals
+data-sx = "zoom"             image settles as you scroll  (data-sx-speed="0.18")
+data-sx = "tilt hover-tilt"  stat cards;  data-sx-stagger="120" on their parent
+data-sx = "count"            number counts up
+data-sx = "highlight"        word-by-word statement
+data-sx = "parallax"         depth  (data-sx-speed="0.3", negative = opposite)
+data-sx = "spotlight"        cursor glow on dark sections</pre>
+    <p class="note">Respects “reduce motion” system settings, disables parallax on phones, and only uses GPU-friendly transforms — no scroll hijacking, no extra libraries (≈6 KB total).</p>
+  </div>
+</section>
+
+<script src="mcg-scroll.js"></script>
+<script>
+  /* progress bar for the lab */
+  (function(){var p=document.getElementById('prog');addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-innerHeight;p.style.transform='scaleX('+(h>0?scrollY/h:0)+')'},{passive:true})})();
+</script>
+</body>
+</html>
