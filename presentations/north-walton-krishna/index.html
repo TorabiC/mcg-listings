@@ -13,19 +13,24 @@
   --bg:#0d0d1a;--card:#111125;--border:#2a2a44;--text:#e8e4de;--muted:#9a9ab0;
 }
 html,body{height:100%;font-family:'Lato',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+/* ── Shared Gate Styles ── */
 .gate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:1000;background:var(--bg);transition:opacity .5s}
 .gate.hidden{opacity:0;pointer-events:none}
 .gate-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:48px 40px;max-width:560px;width:92%;box-shadow:0 24px 80px rgba(0,0,0,.6)}
 .gate-card h1{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:6px;color:#fff}
 .gate-card .sub{color:var(--gold);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:28px}
 .gate-card label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em}
-.gate-card input[type="password"],.gate-card input[type="text"]{width:100%;padding:14px 16px;border:1px solid var(--border);border-radius:8px;background:rgba(255,255,255,.04);color:#fff;font-size:1rem;font-family:'Lato',sans-serif;outline:none;transition:border-color .2s}
+.gate-card input[type="password"],
+.gate-card input[type="text"]{width:100%;padding:14px 16px;border:1px solid var(--border);border-radius:8px;background:rgba(255,255,255,.04);color:#fff;font-size:1rem;font-family:'Lato',sans-serif;outline:none;transition:border-color .2s}
 .gate-card input:focus{border-color:var(--gold)}
 .gate-card .btn{display:block;width:100%;padding:15px;border:none;border-radius:8px;background:var(--crimson);color:#fff;font-size:.95rem;font-weight:700;cursor:pointer;margin-top:20px;letter-spacing:.04em;transition:background .2s}
 .gate-card .btn:hover{background:#c4012f}
 .gate-card .btn:disabled{opacity:.45;cursor:not-allowed}
 .gate-card .error{color:#ff4466;font-size:.82rem;margin-top:10px;display:none}
 .mcg-logo{display:block;width:200px;margin:0 auto 28px}
+
+/* ── NDA / Agreement Gate ── */
 .legal-scroll{max-height:380px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;padding:24px 20px;margin:20px 0;background:rgba(0,0,0,.25);font-size:.88rem;line-height:1.72;color:#ccc}
 .legal-scroll::-webkit-scrollbar{width:6px}
 .legal-scroll::-webkit-scrollbar-track{background:transparent}
@@ -36,14 +41,22 @@ html,body{height:100%;font-family:'Lato',sans-serif;background:var(--bg);color:v
 .legal-scroll p,.legal-scroll li{margin-bottom:8px}
 .legal-scroll ol,.legal-scroll ul{padding-left:22px}
 .legal-scroll strong{color:#fff}
+.legal-scroll .sig-line{border-bottom:1px solid var(--muted);display:inline-block;min-width:200px;margin:0 4px}
+
 .check-row{display:flex;align-items:flex-start;gap:10px;margin:10px 0;font-size:.85rem;line-height:1.5;color:var(--muted)}
 .check-row input[type="checkbox"]{margin-top:3px;accent-color:var(--gold);min-width:18px;min-height:18px}
 .name-input-row{margin:16px 0 0}
 .name-input-row input{margin-top:6px}
+
+/* ── Presentation Frame ── */
 #presentation{display:none;width:100%;min-height:100vh}
 #presentation iframe{width:100%;border:none;min-height:100vh}
+
+/* ── Tracking Banner (admin) ── */
 .admin-banner{position:fixed;bottom:0;left:0;right:0;background:rgba(16,16,42,.95);border-top:1px solid var(--gold);padding:10px 20px;font-size:.78rem;color:var(--muted);z-index:9999;display:none}
 .admin-banner span{color:var(--gold)}
+
+/* ── Responsive ── */
 @media(max-width:600px){
   .gate-card{padding:32px 24px}
   .gate-card h1{font-size:1.3rem}
@@ -53,6 +66,7 @@ html,body{height:100%;font-family:'Lato',sans-serif;background:var(--bg);color:v
 </head>
 <body>
 
+<!-- ═══════════ GATE 1: PASSWORD ═══════════ -->
 <div class="gate" id="passwordGate">
   <div class="gate-card">
     <img src="https://torabic.github.io/mcg-listings/presentations/north-walton-blvd/mcg-logo-horizontal-white.png" alt="Mason Capital Group" class="mcg-logo">
@@ -68,16 +82,21 @@ html,body{height:100%;font-family:'Lato',sans-serif;background:var(--bg);color:v
   </div>
 </div>
 
+<!-- ═══════════ GATE 2: NDA + AGREEMENT ═══════════ -->
 <div class="gate hidden" id="ndaGate" style="display:none">
   <div class="gate-card" style="max-width:680px">
     <img src="https://torabic.github.io/mcg-listings/presentations/north-walton-blvd/mcg-logo-horizontal-white.png" alt="Mason Capital Group" class="mcg-logo">
     <h1>Non-Disclosure &amp; Compensation Agreement</h1>
     <p class="sub">Required Before Viewing</p>
+
     <div class="legal-scroll" id="legalText">
 
 <h2>NON-DISCLOSURE AGREEMENT</h2>
+
 <p>This Non-Disclosure Agreement ("NDA") is entered into as of the date of electronic acceptance below, by and between:</p>
+
 <p><strong>Disclosing Party:</strong> Mason Capital Group, LLC ("MCG"), an Arkansas limited liability company, with principal offices in Bentonville, Arkansas, represented by Cameron Torabi, Principal Broker (AR RE License #PB00056565).</p>
+
 <p><strong>Receiving Party:</strong> The individual executing this agreement electronically below, together with any partners, affiliates, associates, agents, employees, or any organization in which the Receiving Party holds a direct or indirect interest (collectively, "Receiving Party").</p>
 
 <h3>1. Confidential Information</h3>
@@ -105,6 +124,7 @@ html,body{height:100%;font-family:'Lato',sans-serif;background:var(--bg);color:v
 <hr style="border-color:var(--border);margin:28px 0">
 
 <h2>COMPENSATION AGREEMENT</h2>
+
 <p>This Compensation Agreement ("Agreement") is entered into concurrently with the Non-Disclosure Agreement above, by and between Mason Capital Group, LLC ("MCG") and the Receiving Party identified below.</p>
 
 <h3>1. Broker Compensation</h3>
@@ -154,31 +174,39 @@ html,body{height:100%;font-family:'Lato',sans-serif;background:var(--bg);color:v
   </div>
 </div>
 
+<!-- ═══════════ PRESENTATION (iframe) ═══════════ -->
 <div id="presentation">
   <iframe id="presFrame" src="about:blank" allow="fullscreen"></iframe>
 </div>
 
+<!-- ═══════════ TRACKING ADMIN BANNER ═══════════ -->
 <div class="admin-banner" id="adminBanner">
   Tracking: Accessed <span id="trackAccess">—</span> · Duration <span id="trackDuration">—</span> · NDA signed by <span id="trackName">—</span> at <span id="trackSigned">—</span>
 </div>
 
 <script>
 (function(){
-  var PRES_URL='https://torabic.github.io/mcg-listings/presentations/north-walton-blvd/index.html';
-  var TRACKING_KEY='nw_krishna_tracking';
-  var WEBHOOK_URL='';
+  /* ── CONFIG ── */
+  const ACCESS_HASH = '5a7d3f2e'; /* simple hash of password */
+  const PRES_URL = 'https://torabic.github.io/mcg-listings/presentations/north-walton-blvd/index.html';
+  const TRACKING_KEY = 'nw_krishna_tracking';
+  const WEBHOOK_URL = ''; /* Cameron can add a Make.com webhook URL here */
 
-  var pwd=document.getElementById('pwd');
+  /* ── Password hash (simple, not cryptographic — this is access-gating, not security) ── */
+  function simpleHash(s){let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h|=0}return(h>>>0).toString(16)}
+
+  /* ── GATE 1: Password ── */
+  const pwd=document.getElementById('pwd');
   pwd.addEventListener('keydown',function(e){if(e.key==='Enter')checkPassword()});
 
   window.checkPassword=function(){
-    var val=pwd.value.trim();
+    const val=pwd.value.trim();
     if(val==='NWalton2026'){
       document.getElementById('passwordGate').classList.add('hidden');
-      setTimeout(function(){
+      setTimeout(()=>{
         document.getElementById('passwordGate').style.display='none';
         document.getElementById('ndaGate').style.display='flex';
-        setTimeout(function(){document.getElementById('ndaGate').classList.remove('hidden')},50);
+        setTimeout(()=>document.getElementById('ndaGate').classList.remove('hidden'),50);
         trackEvent('password_accepted');
       },500);
     } else {
@@ -188,13 +216,14 @@ html,body{height:100%;font-family:'Lato',sans-serif;background:var(--bg);color:v
     }
   };
 
-  var chk1=document.getElementById('chkNDA');
-  var chk2=document.getElementById('chkComp');
-  var nameInput=document.getElementById('legalName');
-  var ndaBtn=document.getElementById('ndaBtn');
+  /* ── GATE 2: NDA checkboxes enable button ── */
+  const chk1=document.getElementById('chkNDA');
+  const chk2=document.getElementById('chkComp');
+  const nameInput=document.getElementById('legalName');
+  const ndaBtn=document.getElementById('ndaBtn');
 
   function validateNDA(){
-    ndaBtn.disabled=!(chk1.checked&&chk2.checked&&nameInput.value.trim().length>=2);
+    ndaBtn.disabled=!(chk1.checked && chk2.checked && nameInput.value.trim().length>=2);
   }
   chk1.addEventListener('change',validateNDA);
   chk2.addEventListener('change',validateNDA);
@@ -205,61 +234,77 @@ html,body{height:100%;font-family:'Lato',sans-serif;background:var(--bg);color:v
       document.getElementById('ndaError').style.display='block';
       return;
     }
-    var sigData={
+    const sigData={
       name:nameInput.value.trim(),
       email:'krishna110819@gmail.com',
       timestamp:new Date().toISOString(),
       userAgent:navigator.userAgent,
       screenRes:screen.width+'x'+screen.height
     };
-    fetch('https://api.ipify.org?format=json').then(function(r){return r.json()}).then(function(d){
+
+    /* Capture IP via public API */
+    fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(d=>{
       sigData.ip=d.ip;
       finalizeAcceptance(sigData);
-    }).catch(function(){
+    }).catch(()=>{
       sigData.ip='unavailable';
       finalizeAcceptance(sigData);
     });
   };
 
   function finalizeAcceptance(sigData){
-    var tracking=JSON.parse(localStorage.getItem(TRACKING_KEY)||'{}')
+    /* Store signature */
+    const tracking=JSON.parse(localStorage.getItem(TRACKING_KEY)||'{}');
     tracking.signature=sigData;
     tracking.ndaAccepted=true;
     localStorage.setItem(TRACKING_KEY,JSON.stringify(tracking));
+
+    /* Send to webhook if configured */
     sendWebhook('nda_accepted',sigData);
+
+    /* Transition to presentation */
     document.getElementById('ndaGate').classList.add('hidden');
-    setTimeout(function(){
+    setTimeout(()=>{
       document.getElementById('ndaGate').style.display='none';
       showPresentation();
       trackEvent('presentation_viewed');
     },500);
   }
 
+  /* ── PRESENTATION ── */
   function showPresentation(){
-    var pres=document.getElementById('presentation');
+    const pres=document.getElementById('presentation');
     pres.style.display='block';
-    var iframe=document.getElementById('presFrame');
+    const iframe=document.getElementById('presFrame');
     iframe.src=PRES_URL;
+
+    /* Listen for height messages from presentation */
     window.addEventListener('message',function(e){
       if(e.data&&e.data.type==='garmanHeight'){
         iframe.style.height=e.data.height+'px';
       }
     });
+
+    /* Fallback height */
     iframe.style.minHeight='100vh';
+
     startDurationTracking();
   }
 
-  var sessionStart=Date.now();
-  var totalSeconds=0;
-  var durationInterval;
+  /* ── TRACKING ── */
+  let sessionStart=Date.now();
+  let totalSeconds=0;
+  let durationInterval;
 
   function startDurationTracking(){
     sessionStart=Date.now();
-    durationInterval=setInterval(function(){
+    durationInterval=setInterval(()=>{
       totalSeconds=Math.floor((Date.now()-sessionStart)/1000);
       updateTrackingStore();
-    },10000);
-    window.addEventListener('beforeunload',function(){
+    },10000); /* update every 10s */
+
+    /* Track on page unload */
+    window.addEventListener('beforeunload',()=>{
       totalSeconds=Math.floor((Date.now()-sessionStart)/1000);
       updateTrackingStore();
       sendWebhook('session_end',{duration:totalSeconds,timestamp:new Date().toISOString()});
@@ -267,7 +312,7 @@ html,body{height:100%;font-family:'Lato',sans-serif;background:var(--bg);color:v
   }
 
   function updateTrackingStore(){
-    var tracking=JSON.parse(localStorage.getItem(TRACKING_KEY)||'{}')
+    const tracking=JSON.parse(localStorage.getItem(TRACKING_KEY)||'{}');
     tracking.lastAccess=new Date().toISOString();
     tracking.totalDuration=(tracking.totalDuration||0)+10;
     tracking.sessions=(tracking.sessions||0);
@@ -275,28 +320,36 @@ html,body{height:100%;font-family:'Lato',sans-serif;background:var(--bg);color:v
   }
 
   function trackEvent(event,data){
-    var tracking=JSON.parse(localStorage.getItem(TRACKING_KEY)||'{}')
+    const tracking=JSON.parse(localStorage.getItem(TRACKING_KEY)||'{}');
     if(!tracking.events)tracking.events=[];
-    tracking.events.push({event:event,timestamp:new Date().toISOString(),data:data||{}});
+    tracking.events.push({event,timestamp:new Date().toISOString(),data:data||{}});
     if(event==='password_accepted'){
       tracking.firstAccess=new Date().toISOString();
       tracking.sessions=(tracking.sessions||0)+1;
     }
     localStorage.setItem(TRACKING_KEY,JSON.stringify(tracking));
-    sendWebhook(event,Object.assign({timestamp:new Date().toISOString()},data||{}));
+    sendWebhook(event,{timestamp:new Date().toISOString(),...(data||{})});
   }
 
   function sendWebhook(event,data){
     if(!WEBHOOK_URL)return;
-    var payload=Object.assign({event:event,client:'Krishna',email:'krishna110819@gmail.com',property:'North Walton Boulevard'},data);
-    if(navigator.sendBeacon){navigator.sendBeacon(WEBHOOK_URL,JSON.stringify(payload))}
-    else{fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true}).catch(function(){});}
+    const payload={
+      event,
+      client:'Krishna Chengari',
+      email:'krishna110819@gmail.com',
+      address:'8403 W Kingbird Ct, Bentonville, AR 72713',
+      property:'North Walton Boulevard',
+      ...data
+    };
+    navigator.sendBeacon?navigator.sendBeacon(WEBHOOK_URL,JSON.stringify(payload)):
+    fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true}).catch(()=>{});
   }
 
-  if(location.search.indexOf('admin')!==-1){
-    setTimeout(function(){
-      var tracking=JSON.parse(localStorage.getItem(TRACKING_KEY)||'{}')
-      var banner=document.getElementById('adminBanner');
+  /* ── ADMIN VIEW: append ?admin to URL ── */
+  if(location.search.includes('admin')){
+    setTimeout(()=>{
+      const tracking=JSON.parse(localStorage.getItem(TRACKING_KEY)||'{}');
+      const banner=document.getElementById('adminBanner');
       banner.style.display='block';
       document.getElementById('trackAccess').textContent=tracking.firstAccess||'Not yet';
       document.getElementById('trackDuration').textContent=(tracking.totalDuration||0)+'s';
