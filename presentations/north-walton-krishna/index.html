@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>North Walton Boulevard — Confidential | Mason Capital Group</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#16162a;--navy-light:#1a2744;--crimson:#ab012e;--gold:#c4a35a;
+  --bg:#0d0d1a;--card:#111125;--border:#2a2a44;--text:#e8e4de;--muted:#9a9ab0;
+}
+html,body{height:100%;font-family:'Lato',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+.gate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:1000;background:var(--bg);transition:opacity .5s}
+.gate.hidden{opacity:0;pointer-events:none}
+.gate-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:48px 40px;max-width:560px;width:92%;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+.gate-card h1{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:6px;color:#fff}
+.gate-card .sub{color:var(--gold);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:28px}
+.gate-card label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em}
+.gate-card input[type="password"],.gate-card input[type="text"]{width:100%;padding:14px 16px;border:1px solid var(--border);border-radius:8px;background:rgba(255,255,255,.04);color:#fff;font-size:1rem;font-family:'Lato',sans-serif;outline:none;transition:border-color .2s}
+.gate-card input:focus{border-color:var(--gold)}
+.gate-card .btn{display:block;width:100%;padding:15px;border:none;border-radius:8px;background:var(--crimson);color:#fff;font-size:.95rem;font-weight:700;cursor:pointer;margin-top:20px;letter-spacing:.04em;transition:background .2s}
+.gate-card .btn:hover{background:#c4012f}
+.gate-card .btn:disabled{opacity:.45;cursor:not-allowed}
+.gate-card .error{color:#ff4466;font-size:.82rem;margin-top:10px;display:none}
+.mcg-logo{display:block;width:200px;margin:0 auto 28px}
+.legal-scroll{max-height:380px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;padding:24px 20px;margin:20px 0;background:rgba(0,0,0,.25);font-size:.88rem;line-height:1.72;color:#ccc}
+.legal-scroll::-webkit-scrollbar{width:6px}
+.legal-scroll::-webkit-scrollbar-track{background:transparent}
+.legal-scroll::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.legal-scroll h2{font-family:'Playfair Display',serif;font-size:1.15rem;color:#fff;margin:24px 0 10px}
+.legal-scroll h2:first-child{margin-top:0}
+.legal-scroll h3{font-size:.95rem;color:var(--gold);margin:18px 0 8px}
+.legal-scroll p,.legal-scroll li{margin-bottom:8px}
+.legal-scroll ol,.legal-scroll ul{padding-left:22px}
+.legal-scroll strong{color:#fff}
+.check-row{display:flex;align-items:flex-start;gap:10px;margin:10px 0;font-size:.85rem;line-height:1.5;color:var(--muted)}
+.check-row input[type="checkbox"]{margin-top:3px;accent-color:var(--gold);min-width:18px;min-height:18px}
+.name-input-row{margin:16px 0 0}
+.name-input-row input{margin-top:6px}
+#presentation{display:none;width:100%;min-height:100vh}
+#presentation iframe{width:100%;border:none;min-height:100vh}
+.admin-banner{position:fixed;bottom:0;left:0;right:0;background:rgba(16,16,42,.95);border-top:1px solid var(--gold);padding:10px 20px;font-size:.78rem;color:var(--muted);z-index:9999;display:none}
+.admin-banner span{color:var(--gold)}
+@media(max-width:600px){
+  .gate-card{padding:32px 24px}
+  .gate-card h1{font-size:1.3rem}
+  .legal-scroll{max-height:280px;padding:16px 14px}
+}
+</style>
+</head>
+<body>
+
+<div class="gate" id="passwordGate">
+  <div class="gate-card">
+    <img src="https://torabic.github.io/mcg-listings/presentations/north-walton-blvd/mcg-logo-horizontal-white.png" alt="Mason Capital Group" class="mcg-logo">
+    <h1>Confidential Investment Opportunity</h1>
+    <p class="sub">North Walton Boulevard · Bentonville</p>
+    <label for="pwd">Access Code</label>
+    <input type="password" id="pwd" placeholder="Enter access code" autocomplete="off">
+    <button class="btn" id="pwdBtn" onclick="checkPassword()">Continue</button>
+    <p class="error" id="pwdError">Invalid access code. Please try again.</p>
+    <p style="text-align:center;margin-top:18px;font-size:.78rem;color:var(--muted)">
+      This material is confidential and restricted.<br>Contact <a href="mailto:Info@MasonCapitalGroup.com" style="color:var(--gold);text-decoration:none">Info@MasonCapitalGroup.com</a> for access.
+    </p>
+  </div>
+</div>
+
+<div class="gate hidden" id="ndaGate" style="display:none">
+  <div class="gate-card" style="max-width:680px">
+    <img src="https://torabic.github.io/mcg-listings/presentations/north-walton-blvd/mcg-logo-horizontal-white.png" alt="Mason Capital Group" class="mcg-logo">
+    <h1>Non-Disclosure &amp; Compensation Agreement</h1>
+    <p class="sub">Required Before Viewing</p>
+    <div class="legal-scroll" id="legalText">
+
+<h2>NON-DISCLOSURE AGREEMENT</h2>
+<p>This Non-Disclosure Agreement ("NDA") is entered into as of the date of electronic acceptance below, by and between:</p>
+<p><strong>Disclosing Party:</strong> Mason Capital Group, LLC ("MCG"), an Arkansas limited liability company, with principal offices in Bentonville, Arkansas, represented by Cameron Torabi, Principal Broker (AR RE License #PB00056565).</p>
+<p><strong>Receiving Party:</strong> The individual executing this agreement electronically below, together with any partners, affiliates, associates, agents, employees, or any organization in which the Receiving Party holds a direct or indirect interest (collectively, "Receiving Party").</p>
+
+<h3>1. Confidential Information</h3>
+<p>The Receiving Party acknowledges that MCG will disclose confidential and proprietary information regarding a real estate investment opportunity located at or near North Walton Boulevard, Bentonville, Arkansas (the "Property"), including but not limited to: property details, financial projections, development concepts, site plans, pricing, ownership information, market analyses, offering memoranda, and any other information related to the Property (collectively, "Confidential Information").</p>
+
+<h3>2. Obligations of the Receiving Party</h3>
+<p>The Receiving Party agrees to:</p>
+<ol type="a">
+<li>Hold all Confidential Information in strict confidence and not disclose it to any third party without the prior written consent of MCG;</li>
+<li>Use the Confidential Information solely for the purpose of evaluating a potential acquisition of the Property;</li>
+<li>Not reproduce, copy, or duplicate any Confidential Information except as reasonably necessary for evaluation purposes;</li>
+<li>Not contact the owner(s), seller(s), or any party associated with the Property directly, except through MCG;</li>
+<li>Not use any Confidential Information to circumvent MCG in any transaction involving the Property.</li>
+</ol>
+
+<h3>3. Non-Circumvention</h3>
+<p>The Receiving Party shall not, directly or indirectly, circumvent, avoid, bypass, or attempt to circumvent MCG in any dealings, transactions, or negotiations relating to the Property. This includes, without limitation, using any information obtained through MCG to negotiate with the seller(s), owner(s), or any affiliated party without MCG's involvement and written consent. This obligation extends to the Receiving Party's partners, affiliates, associates, family members, agents, employees, and any organization in which the Receiving Party holds any direct or indirect interest.</p>
+
+<h3>4. Term</h3>
+<p>This NDA shall remain in effect for a period of three (3) years from the date of electronic acceptance, regardless of whether a transaction is consummated.</p>
+
+<h3>5. Remedies</h3>
+<p>The Receiving Party acknowledges that any breach of this NDA may cause irreparable harm to MCG, and that MCG shall be entitled to seek injunctive relief, specific performance, and all other remedies available at law or in equity, including but not limited to monetary damages and attorney's fees.</p>
+
+<hr style="border-color:var(--border);margin:28px 0">
+
+<h2>COMPENSATION AGREEMENT</h2>
+<p>This Compensation Agreement ("Agreement") is entered into concurrently with the Non-Disclosure Agreement above, by and between Mason Capital Group, LLC ("MCG") and the Receiving Party identified below.</p>
+
+<h3>1. Broker Compensation</h3>
+<p>In the event that the Receiving Party, or any of its partners, affiliates, associates, agents, employees, family members, or any organization in which the Receiving Party holds any direct or indirect interest (collectively, "Buyer Parties"), enters into a purchase agreement, contract, option, or any other arrangement to acquire, develop, lease, or otherwise obtain an interest in the Property (as described above), MCG shall be entitled to a commission equal to <strong>six percent (6%) of the total purchase price</strong> (the "Commission").</p>
+
+<h3>2. Payment of Commission</h3>
+<p>MCG will make commercially reasonable efforts to collect the Commission from the seller of the Property as part of the transaction. <strong>However, in the event that the seller does not agree to pay the Commission, or agrees to pay less than the full Commission, the Receiving Party and/or the Buyer Parties shall be jointly and severally liable for the full six percent (6%) Commission</strong>, payable to Mason Capital Group, LLC at closing, prior to and as a condition of the transfer of title from the current ownership group to any other organization or individual.</p>
+
+<h3>3. Scope and Duration</h3>
+<p>This Agreement applies to any transaction involving the Property that closes within three (3) years from the date of electronic acceptance below, regardless of whether the Receiving Party is the direct purchaser or whether the transaction is structured through any entity, trust, partnership, joint venture, or other organization in which the Receiving Party holds any interest.</p>
+
+<h3>4. Survival</h3>
+<p>The obligations under this Agreement shall survive the termination of the NDA and shall be binding upon the heirs, successors, and assigns of the Receiving Party.</p>
+
+<h3>5. Governing Law</h3>
+<p>This Agreement shall be governed by and construed in accordance with the laws of the State of Arkansas. Any disputes arising under this Agreement shall be resolved in the courts of Benton County, Arkansas.</p>
+
+<h3>6. Acknowledgment</h3>
+<p>By entering your full legal name and checking the acceptance boxes below, you acknowledge that you have read, understand, and agree to be bound by both the Non-Disclosure Agreement and this Compensation Agreement. This electronic acceptance constitutes a legally binding signature.</p>
+
+    </div>
+
+    <div class="check-row">
+      <input type="checkbox" id="chkNDA">
+      <label for="chkNDA" style="text-transform:none;letter-spacing:normal;color:var(--text);cursor:pointer">
+        I have read and agree to the <strong>Non-Disclosure Agreement</strong> above. I understand that all information disclosed is confidential and proprietary to Mason Capital Group, LLC.
+      </label>
+    </div>
+
+    <div class="check-row">
+      <input type="checkbox" id="chkComp">
+      <label for="chkComp" style="text-transform:none;letter-spacing:normal;color:var(--text);cursor:pointer">
+        I have read and agree to the <strong>Compensation Agreement</strong> above. I understand that should I or any affiliated party acquire the Property, Mason Capital Group, LLC is entitled to a commission of 6% of the purchase price, payable at closing prior to title transfer.
+      </label>
+    </div>
+
+    <div class="name-input-row">
+      <label for="legalName">Full Legal Name (Electronic Signature)</label>
+      <input type="text" id="legalName" placeholder="Enter your full legal name">
+    </div>
+
+    <button class="btn" id="ndaBtn" disabled onclick="acceptAgreement()">Accept &amp; View Presentation</button>
+    <p class="error" id="ndaError">Please check both boxes and enter your full legal name.</p>
+    <p style="text-align:center;margin-top:14px;font-size:.75rem;color:var(--muted)">
+      Your acceptance is logged with timestamp and IP address.
+    </p>
+  </div>
+</div>
+
+<div id="presentation">
+  <iframe id="presFrame" src="about:blank" allow="fullscreen"></iframe>
+</div>
+
+<div class="admin-banner" id="adminBanner">
+  Tracking: Accessed <span id="trackAccess">—</span> · Duration <span id="trackDuration">—</span> · NDA signed by <span id="trackName">—</span> at <span id="trackSigned">—</span>
+</div>
+
+<script>
+(function(){
+  var PRES_URL='https://torabic.github.io/mcg-listings/presentations/north-walton-blvd/index.html';
+  var TRACKING_KEY='nw_krishna_tracking';
+  var WEBHOOK_URL='';
+
+  var pwd=document.getElementById('pwd');
+  pwd.addEventListener('keydown',function(e){if(e.key==='Enter')checkPassword()});
+
+  window.checkPassword=function(){
+    var val=pwd.value.trim();
+    if(val==='NWalton2026'){
+      document.getElementById('passwordGate').classList.add('hidden');
+      setTimeout(function(){
+        document.getElementById('passwordGate').style.display='none';
+        document.getElementById('ndaGate').style.display='flex';
+        setTimeout(function(){document.getElementById('ndaGate').classList.remove('hidden')},50);
+        trackEvent('password_accepted');
+      },500);
+    } else {
+      document.getElementById('pwdError').style.display='block';
+      pwd.value='';
+      pwd.focus();
+    }
+  };
+
+  var chk1=document.getElementById('chkNDA');
+  var chk2=document.getElementById('chkComp');
+  var nameInput=document.getElementById('legalName');
+  var ndaBtn=document.getElementById('ndaBtn');
+
+  function validateNDA(){
+    ndaBtn.disabled=!(chk1.checked&&chk2.checked&&nameInput.value.trim().length>=2);
+  }
+  chk1.addEventListener('change',validateNDA);
+  chk2.addEventListener('change',validateNDA);
+  nameInput.addEventListener('input',validateNDA);
+
+  window.acceptAgreement=function(){
+    if(!chk1.checked||!chk2.checked||nameInput.value.trim().length<2){
+      document.getElementById('ndaError').style.display='block';
+      return;
+    }
+    var sigData={
+      name:nameInput.value.trim(),
+      email:'krishna110819@gmail.com',
+      timestamp:new Date().toISOString(),
+      userAgent:navigator.userAgent,
+      screenRes:screen.width+'x'+screen.height
+    };
+    fetch('https://api.ipify.org?format=json').then(function(r){return r.json()}).then(function(d){
+      sigData.ip=d.ip;
+      finalizeAcceptance(sigData);
+    }).catch(function(){
+      sigData.ip='unavailable';
+      finalizeAcceptance(sigData);
+    });
+  };
+
+  function finalizeAcceptance(sigData){
+    var tracking=JSON.parse(localStorage.getItem(TRACKING_KEY)||'{}')
+    tracking.signature=sigData;
+    tracking.ndaAccepted=true;
+    localStorage.setItem(TRACKING_KEY,JSON.stringify(tracking));
+    sendWebhook('nda_accepted',sigData);
+    document.getElementById('ndaGate').classList.add('hidden');
+    setTimeout(function(){
+      document.getElementById('ndaGate').style.display='none';
+      showPresentation();
+      trackEvent('presentation_viewed');
+    },500);
+  }
+
+  function showPresentation(){
+    var pres=document.getElementById('presentation');
+    pres.style.display='block';
+    var iframe=document.getElementById('presFrame');
+    iframe.src=PRES_URL;
+    window.addEventListener('message',function(e){
+      if(e.data&&e.data.type==='garmanHeight'){
+        iframe.style.height=e.data.height+'px';
+      }
+    });
+    iframe.style.minHeight='100vh';
+    startDurationTracking();
+  }
+
+  var sessionStart=Date.now();
+  var totalSeconds=0;
+  var durationInterval;
+
+  function startDurationTracking(){
+    sessionStart=Date.now();
+    durationInterval=setInterval(function(){
+      totalSeconds=Math.floor((Date.now()-sessionStart)/1000);
+      updateTrackingStore();
+    },10000);
+    window.addEventListener('beforeunload',function(){
+      totalSeconds=Math.floor((Date.now()-sessionStart)/1000);
+      updateTrackingStore();
+      sendWebhook('session_end',{duration:totalSeconds,timestamp:new Date().toISOString()});
+    });
+  }
+
+  function updateTrackingStore(){
+    var tracking=JSON.parse(localStorage.getItem(TRACKING_KEY)||'{}')
+    tracking.lastAccess=new Date().toISOString();
+    tracking.totalDuration=(tracking.totalDuration||0)+10;
+    tracking.sessions=(tracking.sessions||0);
+    localStorage.setItem(TRACKING_KEY,JSON.stringify(tracking));
+  }
+
+  function trackEvent(event,data){
+    var tracking=JSON.parse(localStorage.getItem(TRACKING_KEY)||'{}')
+    if(!tracking.events)tracking.events=[];
+    tracking.events.push({event:event,timestamp:new Date().toISOString(),data:data||{}});
+    if(event==='password_accepted'){
+      tracking.firstAccess=new Date().toISOString();
+      tracking.sessions=(tracking.sessions||0)+1;
+    }
+    localStorage.setItem(TRACKING_KEY,JSON.stringify(tracking));
+    sendWebhook(event,Object.assign({timestamp:new Date().toISOString()},data||{}));
+  }
+
+  function sendWebhook(event,data){
+    if(!WEBHOOK_URL)return;
+    var payload=Object.assign({event:event,client:'Krishna',email:'krishna110819@gmail.com',property:'North Walton Boulevard'},data);
+    if(navigator.sendBeacon){navigator.sendBeacon(WEBHOOK_URL,JSON.stringify(payload))}
+    else{fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true}).catch(function(){});}
+  }
+
+  if(location.search.indexOf('admin')!==-1){
+    setTimeout(function(){
+      var tracking=JSON.parse(localStorage.getItem(TRACKING_KEY)||'{}')
+      var banner=document.getElementById('adminBanner');
+      banner.style.display='block';
+      document.getElementById('trackAccess').textContent=tracking.firstAccess||'Not yet';
+      document.getElementById('trackDuration').textContent=(tracking.totalDuration||0)+'s';
+      document.getElementById('trackName').textContent=tracking.signature?tracking.signature.name:'Not yet';
+      document.getElementById('trackSigned').textContent=tracking.signature?tracking.signature.timestamp:'—';
+    },1000);
+  }
+})();
+</script>
+
+</body>
+</html>
