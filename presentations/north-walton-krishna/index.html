@@ -169,7 +169,7 @@ html,body{height:100%;font-family:'Lato',sans-serif;background:var(--bg);color:v
     <button class="btn" id="ndaBtn" disabled onclick="acceptAgreement()">Accept &amp; View Presentation</button>
     <p class="error" id="ndaError">Please check both boxes and enter your full legal name.</p>
     <p style="text-align:center;margin-top:14px;font-size:.75rem;color:var(--muted)">
-      Your acceptance is logged with timestamp and IP address.
+      Your acceptance is recorded with a timestamp and your browser details.
     </p>
   </div>
 </div>
@@ -179,183 +179,140 @@ html,body{height:100%;font-family:'Lato',sans-serif;background:var(--bg);color:v
   <iframe id="presFrame" src="about:blank" allow="fullscreen"></iframe>
 </div>
 
-<!-- ═══════════ TRACKING ADMIN BANNER ═══════════ -->
-<div class="admin-banner" id="adminBanner">
-  Tracking: Accessed <span id="trackAccess">—</span> · Duration <span id="trackDuration">—</span> · NDA signed by <span id="trackName">—</span> at <span id="trackSigned">—</span>
-</div>
 
 <script>
 (function(){
   /* ── CONFIG ── */
-  const ACCESS_HASH = '5a7d3f2e'; /* simple hash of password */
-  const PRES_URL = 'https://torabic.github.io/mcg-listings/presentations/north-walton-blvd/index.html';
-  const TRACKING_KEY = 'nw_krishna_tracking';
-  const WEBHOOK_URL = ''; /* Cameron can add a Make.com webhook URL here */
+  var PRES_URL='https://torabic.github.io/mcg-listings/presentations/north-walton-blvd/index.html';
+  var ENGAGE_HOOK='https://hook.us2.make.com/jsmmjd4g82qy644ixstrhgmy8h476rvm'; /* MCG Page Engagement -> Airtable Visits */
+  var NDA_HOOK='https://hook.us2.make.com/a9c1k4grrtsfef9ngyk7x687vp5uwfd5';    /* NDA Acceptance -> Airtable Disclosure Acceptances */
+  var PAGE='north-walton-krishna';
+  var VER='nw-krishna-v1';
+  var CLIENT_EMAIL='krishna110819@gmail.com';
+  var SIGN_KEY='nwk_signed_v1', VID_KEY='nwk_vid';
+  var TEST=/[?&]test(=1)?(&|$)/.test(location.search)?'1':'0';
 
-  /* ── Password hash (simple, not cryptographic — this is access-gating, not security) ── */
-  function simpleHash(s){let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h|=0}return(h>>>0).toString(16)}
+  function rid(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return Array.from(a,function(x){return('0'+x.toString(16)).slice(-2)}).join('').slice(0,n*2)}
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  function post(url,obj){
+    var body=new URLSearchParams(obj);
+    try{ if(navigator.sendBeacon&&navigator.sendBeacon(url,body))return; }catch(e){}
+    fetch(url,{method:'POST',mode:'no-cors',body:body,keepalive:true}).catch(function(){});
+  }
+
+  /* ── Height relay to Webflow parent (parent listens for type:'listingHeight') ── */
+  var presShown=false;
+  function sendHeight(h){ if(window.parent!==window) window.parent.postMessage({type:'listingHeight',height:Math.round(h)},'*'); }
+  function gateHeight(){
+    var g=document.querySelector('.gate:not([style*="display:none"]) .gate-card')||document.querySelector('.gate-card');
+    return Math.max((g?g.offsetHeight:700)+200, 820);
+  }
+  function syncGateHeight(){ if(!presShown) sendHeight(gateHeight()); }
+  window.addEventListener('load',syncGateHeight); setTimeout(syncGateHeight,50); window.addEventListener('resize',syncGateHeight);
+
+  /* ── ENGAGEMENT TRACKING (one Airtable row per visit, upserted) ── */
+  var vid=ls(VID_KEY); if(!vid){vid=rid(10);ls(VID_KEY,vid)}
+  var visit=rid(10), started=new Date().toISOString(), activeMs=0, lastTick=Date.now(), count=0, log=[];
+  function device(){
+    var u=navigator.userAgent, t=/iPad|Tablet/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'Tablet':(/Mobi|Android|iPhone/.test(u)?'Phone':'Desktop');
+    var b=/Edg\//.test(u)?'Edge':/Chrome\//.test(u)?'Chrome':/Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'Other';
+    var o=/iPhone|iPad/.test(u)?'iOS':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':'Other';
+    return t+' · '+b+' · '+o;
+  }
+  function tick(){ var n=Date.now(); if(document.visibilityState==='visible') activeMs+=Math.min(n-lastTick,60000); lastTick=n; }
+  function flush(){
+    tick();
+    post(ENGAGE_HOOK,{visit:visit,page:PAGE,vid:vid,started:started,last:new Date().toISOString(),
+      mins:(activeMs/60000).toFixed(1),device:device(),sections:'',homes:'',count:String(count),
+      events:log.join('\n').slice(-4000),test:TEST});
+  }
+  function track(label){
+    count++;
+    log.push(new Date().toLocaleTimeString('en-US',{timeZone:'America/Chicago'})+'  '+label);
+    flush();
+  }
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden'){flush()}else{lastTick=Date.now()} });
+  window.addEventListener('pagehide',flush);
+  setInterval(function(){ if(document.visibilityState==='visible') flush(); },30000);
+
+  /* ── RETURNING SIGNER: skip gates ── */
+  var saved=null; try{saved=JSON.parse(ls(SIGN_KEY)||'null')}catch(e){}
+  if(saved&&saved.ver===VER){
+    document.getElementById('passwordGate').style.display='none';
+    track('Opened page · returning signer ('+saved.name+'), ref '+saved.id);
+    showPresentation();
+  } else {
+    track('Opened page · access code screen');
+  }
 
   /* ── GATE 1: Password ── */
-  const pwd=document.getElementById('pwd');
+  var pwd=document.getElementById('pwd');
   pwd.addEventListener('keydown',function(e){if(e.key==='Enter')checkPassword()});
-
+  var badTries=0;
   window.checkPassword=function(){
-    const val=pwd.value.trim();
-    if(val==='NWalton2026'){
+    if(pwd.value.trim()==='NWalton2026'){
+      track('Access code accepted');
       document.getElementById('passwordGate').classList.add('hidden');
-      setTimeout(()=>{
+      setTimeout(function(){
         document.getElementById('passwordGate').style.display='none';
         document.getElementById('ndaGate').style.display='flex';
-        setTimeout(()=>document.getElementById('ndaGate').classList.remove('hidden'),50);
-        trackEvent('password_accepted');
+        setTimeout(function(){document.getElementById('ndaGate').classList.remove('hidden');syncGateHeight();},50);
+        track('NDA & Compensation Agreement displayed');
       },500);
     } else {
-      document.getElementById('pwdError').style.display='block';
-      pwd.value='';
-      pwd.focus();
+      badTries++; track('Wrong access code (attempt '+badTries+')');
+      document.getElementById('pwdError').style.display='block'; pwd.value=''; pwd.focus();
     }
   };
 
-  /* ── GATE 2: NDA checkboxes enable button ── */
-  const chk1=document.getElementById('chkNDA');
-  const chk2=document.getElementById('chkComp');
-  const nameInput=document.getElementById('legalName');
-  const ndaBtn=document.getElementById('ndaBtn');
-
-  function validateNDA(){
-    ndaBtn.disabled=!(chk1.checked && chk2.checked && nameInput.value.trim().length>=2);
-  }
-  chk1.addEventListener('change',validateNDA);
-  chk2.addEventListener('change',validateNDA);
-  nameInput.addEventListener('input',validateNDA);
+  /* ── GATE 2: NDA ── */
+  var chk1=document.getElementById('chkNDA'), chk2=document.getElementById('chkComp'),
+      nameInput=document.getElementById('legalName'), ndaBtn=document.getElementById('ndaBtn');
+  function validateNDA(){ ndaBtn.disabled=!(chk1.checked&&chk2.checked&&nameInput.value.trim().length>=2); }
+  chk1.addEventListener('change',validateNDA); chk2.addEventListener('change',validateNDA); nameInput.addEventListener('input',validateNDA);
+  var scrolledLegal=false;
+  document.getElementById('legalText').addEventListener('scroll',function(){
+    var el=this; if(!scrolledLegal&&el.scrollTop+el.clientHeight>=el.scrollHeight-20){scrolledLegal=true;track('Scrolled to end of agreement text')}
+  });
 
   window.acceptAgreement=function(){
-    if(!chk1.checked||!chk2.checked||nameInput.value.trim().length<2){
-      document.getElementById('ndaError').style.display='block';
-      return;
-    }
-    const sigData={
-      name:nameInput.value.trim(),
-      email:'krishna110819@gmail.com',
-      timestamp:new Date().toISOString(),
-      userAgent:navigator.userAgent,
-      screenRes:screen.width+'x'+screen.height
-    };
-
-    /* Capture IP via public API */
-    fetch('https://api.ipify.org?format=json').then(r=>r.json()).then(d=>{
-      sigData.ip=d.ip;
-      finalizeAcceptance(sigData);
-    }).catch(()=>{
-      sigData.ip='unavailable';
-      finalizeAcceptance(sigData);
-    });
-  };
-
-  function finalizeAcceptance(sigData){
-    /* Store signature */
-    const tracking=JSON.parse(localStorage.getItem(TRACKING_KEY)||'{}');
-    tracking.signature=sigData;
-    tracking.ndaAccepted=true;
-    localStorage.setItem(TRACKING_KEY,JSON.stringify(tracking));
-
-    /* Send to webhook if configured */
-    sendWebhook('nda_accepted',sigData);
-
-    /* Transition to presentation */
+    var name=nameInput.value.trim().replace(/["\\<>{}\r\n]/g,'');
+    if(!chk1.checked||!chk2.checked||name.length<2){document.getElementById('ndaError').style.display='block';return}
+    ndaBtn.disabled=true;
+    var id=rid(12), ct=new Date().toISOString();
+    var ref=document.referrer&&/^https:\/\/(www\.)?masoncapitalgroup\.com\//.test(document.referrer)?document.referrer.split('?')[0]:location.href.split('?')[0];
+    post(NDA_HOOK,{id:id,name:name,sig:name,email:CLIENT_EMAIL,ack:'1',ver:VER,url:ref,
+      ua:navigator.userAgent.replace(/["\\\r\n]/g,'').slice(0,400),ct:ct,test:TEST});
+    ls(SIGN_KEY,JSON.stringify({id:id,name:name,ct:ct,ver:VER}));
+    track('SIGNED NDA & Compensation Agreement as "'+name+'", ref '+id);
     document.getElementById('ndaGate').classList.add('hidden');
-    setTimeout(()=>{
-      document.getElementById('ndaGate').style.display='none';
-      showPresentation();
-      trackEvent('presentation_viewed');
-    },500);
-  }
+    setTimeout(function(){document.getElementById('ndaGate').style.display='none';showPresentation();},500);
+  };
 
   /* ── PRESENTATION ── */
   function showPresentation(){
-    const pres=document.getElementById('presentation');
-    pres.style.display='block';
-    const iframe=document.getElementById('presFrame');
+    presShown=true;
+    document.getElementById('presentation').style.display='block';
+    var iframe=document.getElementById('presFrame');
     iframe.src=PRES_URL;
-
-    /* Listen for height messages from presentation */
+    sendHeight(window.innerHeight>500?window.innerHeight:900);
     window.addEventListener('message',function(e){
-      if(e.data&&e.data.type==='garmanHeight'){
-        iframe.style.height=e.data.height+'px';
+      var d=e.data||{};
+      if(e.source===iframe.contentWindow&&(d.type==='listingHeight'||d.type==='garmanHeight')&&d.height>100){
+        iframe.style.minHeight='0'; iframe.style.height=d.height+'px'; sendHeight(d.height);
+      } else if(e.source===window.parent&&d.type==='parentScroll'&&iframe.contentWindow){
+        iframe.contentWindow.postMessage(d,'*');
       }
     });
-
-    /* Fallback height */
-    iframe.style.minHeight='100vh';
-
-    startDurationTracking();
-  }
-
-  /* ── TRACKING ── */
-  let sessionStart=Date.now();
-  let totalSeconds=0;
-  let durationInterval;
-
-  function startDurationTracking(){
-    sessionStart=Date.now();
-    durationInterval=setInterval(()=>{
-      totalSeconds=Math.floor((Date.now()-sessionStart)/1000);
-      updateTrackingStore();
-    },10000); /* update every 10s */
-
-    /* Track on page unload */
-    window.addEventListener('beforeunload',()=>{
-      totalSeconds=Math.floor((Date.now()-sessionStart)/1000);
-      updateTrackingStore();
-      sendWebhook('session_end',{duration:totalSeconds,timestamp:new Date().toISOString()});
+    track('Presentation opened');
+    /* scroll-depth milestones, reported by the parent page's scroll relay */
+    var marks={25:0,50:0,75:0,100:0};
+    window.addEventListener('message',function(e){
+      var d=e.data||{}; if(e.source!==window.parent||d.type!=='parentScroll')return;
+      var h=parseFloat(iframe.style.height)||0; if(h<1000)return;
+      var pct=Math.min(100,Math.round((d.scrollY+900)/h*100));
+      [25,50,75,100].forEach(function(m){ if(pct>=m&&!marks[m]){marks[m]=1;track('Scrolled '+m+'% of presentation')} });
     });
-  }
-
-  function updateTrackingStore(){
-    const tracking=JSON.parse(localStorage.getItem(TRACKING_KEY)||'{}');
-    tracking.lastAccess=new Date().toISOString();
-    tracking.totalDuration=(tracking.totalDuration||0)+10;
-    tracking.sessions=(tracking.sessions||0);
-    localStorage.setItem(TRACKING_KEY,JSON.stringify(tracking));
-  }
-
-  function trackEvent(event,data){
-    const tracking=JSON.parse(localStorage.getItem(TRACKING_KEY)||'{}');
-    if(!tracking.events)tracking.events=[];
-    tracking.events.push({event,timestamp:new Date().toISOString(),data:data||{}});
-    if(event==='password_accepted'){
-      tracking.firstAccess=new Date().toISOString();
-      tracking.sessions=(tracking.sessions||0)+1;
-    }
-    localStorage.setItem(TRACKING_KEY,JSON.stringify(tracking));
-    sendWebhook(event,{timestamp:new Date().toISOString(),...(data||{})});
-  }
-
-  function sendWebhook(event,data){
-    if(!WEBHOOK_URL)return;
-    const payload={
-      event,
-      client:'Krishna Chengari',
-      email:'krishna110819@gmail.com',
-      address:'8403 W Kingbird Ct, Bentonville, AR 72713',
-      property:'North Walton Boulevard',
-      ...data
-    };
-    navigator.sendBeacon?navigator.sendBeacon(WEBHOOK_URL,JSON.stringify(payload)):
-    fetch(WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true}).catch(()=>{});
-  }
-
-  /* ── ADMIN VIEW: append ?admin to URL ── */
-  if(location.search.includes('admin')){
-    setTimeout(()=>{
-      const tracking=JSON.parse(localStorage.getItem(TRACKING_KEY)||'{}');
-      const banner=document.getElementById('adminBanner');
-      banner.style.display='block';
-      document.getElementById('trackAccess').textContent=tracking.firstAccess||'Not yet';
-      document.getElementById('trackDuration').textContent=(tracking.totalDuration||0)+'s';
-      document.getElementById('trackName').textContent=tracking.signature?tracking.signature.name:'Not yet';
-      document.getElementById('trackSigned').textContent=tracking.signature?tracking.signature.timestamp:'—';
-    },1000);
   }
 })();
 </script>
