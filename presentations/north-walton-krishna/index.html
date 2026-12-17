@@ -224,7 +224,7 @@ html,body{height:100%;font-family:'Lato',sans-serif;background:var(--bg);color:v
     tick();
     post(ENGAGE_HOOK,{visit:visit,page:PAGE,vid:vid,started:started,last:new Date().toISOString(),
       mins:(activeMs/60000).toFixed(1),device:device(),sections:'',homes:'',count:String(count),
-      events:log.join('\n').slice(-4000),test:TEST});
+      events:log.slice(-60).map(function(s){return s.replace(/\\/g,'').replace(/"/g,"'")}).join('\\n'),test:TEST});
   }
   function track(label){
     count++;
@@ -284,7 +284,7 @@ html,body{height:100%;font-family:'Lato',sans-serif;background:var(--bg);color:v
     post(NDA_HOOK,{id:id,name:name,sig:name,email:CLIENT_EMAIL,ack:'1',ver:VER,url:ref,
       ua:navigator.userAgent.replace(/["\\\r\n]/g,'').slice(0,400),ct:ct,test:TEST});
     ls(SIGN_KEY,JSON.stringify({id:id,name:name,ct:ct,ver:VER}));
-    track('SIGNED NDA & Compensation Agreement as "'+name+'", ref '+id);
+    track('SIGNED NDA & Compensation Agreement as '+name+', ref '+id);
     document.getElementById('ndaGate').classList.add('hidden');
     setTimeout(function(){document.getElementById('ndaGate').style.display='none';showPresentation();},500);
   };
