@@ -1051,6 +1051,16 @@ p:last-child { margin-bottom: 0; }
 #nwkPres .concept-grid>div:last-child{background:rgba(12,12,28,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:30px 32px;border-radius:4px;border:1px solid rgba(196,163,90,.3)}
 #nwkPres .concept-grid>div:last-child *{text-shadow:none!important}
 #nwkPres .concept-section .section-header,#nwkPres .concept-section h2{text-shadow:0 2px 18px rgba(0,0,0,.85)}
+/* Concept section: stack image over a full-width text panel matching the section above */
+#nwkPres .concept-grid{grid-template-columns:1fr!important;gap:36px}
+#nwkPres .concept-grid>div:last-child{padding:36px 40px}
+#nwkPres .concept-grid>div:last-child>p{max-width:none;font-size:17.5px}
+#nwkPres .concept-bullets{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;row-gap:6px;margin:28px 0 8px}
+#nwkPres .concept-bullets li{display:block;position:relative;padding-left:20px;margin-bottom:16px}
+#nwkPres .concept-bullets li::before{position:absolute;left:0;top:11px;margin:0}
+#nwkPres .concept-bullets li strong{display:inline}
+#nwkPres .concept-stats{grid-template-columns:repeat(4,1fr)}
+@media(max-width:760px){#nwkPres .concept-bullets{grid-template-columns:1fr}#nwkPres .concept-stats{grid-template-columns:1fr 1fr}#nwkPres .concept-grid>div:last-child{padding:26px 22px}}
 /* text over photography gets a soft shadow for separation */
 #nwkPres .hero .container,#nwkPres .framework-section .container,#nwkPres .concept-section .container,#nwkPres .why-buy-section .container{text-shadow:0 1px 14px rgba(10,10,25,.55)}
 #nwkPres .reg-card,#nwkPres .process-step,#nwkPres .buy-unified-card,#nwkPres .metric-cell{text-shadow:none}
