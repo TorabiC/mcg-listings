@@ -46,8 +46,8 @@ section{padding:140px 0;position:relative}
 .quote{font:400 clamp(26px,3.4vw,44px)/1.35 'Playfair Display';max-width:980px}
 .layers{height:560px;position:relative;overflow:hidden;border-radius:4px;background:var(--navy2)}
 .layers img{position:absolute;left:0;width:100%;height:130%;top:-15%;object-fit:cover;opacity:.9}
-.layers .float{position:absolute;right:8%;top:30%;width:38%;height:auto;top:auto;bottom:12%;border:6px solid #fff;box-shadow:0 30px 60px rgba(0,0,0,.45);opacity:1}
-.layers h3{position:absolute;left:8%;top:18%;color:#fff;font-size:clamp(30px,4vw,56px);z-index:3;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.layers .float{position:absolute;left:auto;right:7%;width:34%;height:auto;top:auto;bottom:10%;z-index:2;border:6px solid #fff;box-shadow:0 30px 60px rgba(0,0,0,.45);opacity:1}
+.layers h3{position:absolute;left:7%;top:16%;max-width:48%;color:#fff;font-size:clamp(30px,4vw,56px);z-index:3;text-shadow:0 4px 30px rgba(0,0,0,.6)}
 .cta{text-align:center}
 .btn{display:inline-block;margin-top:34px;background:var(--crimson);color:#fff;text-decoration:none;font:900 12px/1 Lato;letter-spacing:.2em;text-transform:uppercase;padding:20px 36px;border-radius:2px}
 pre{background:#0f0f1d;color:#e9e6df;padding:26px;border-radius:4px;overflow:auto;font:13px/1.7 ui-monospace,Menlo,monospace;margin-top:30px;border-left:3px solid var(--gold)}
@@ -146,9 +146,9 @@ pre{background:#0f0f1d;color:#e9e6df;padding:26px;border-radius:4px;overflow:aut
   <div class="wrap">
     <div class="tag" data-sx="up">07 · Depth <code>parallax</code> at different speeds</div>
     <div class="layers">
-      <img src="../presentations/north-walton-krishna/img/band-render.webp" alt="" data-sx="parallax" data-sx-speed="0.25" loading="lazy">
+      <img src="../presentations/north-walton-krishna/img/hero-watercolor.webp" alt="" data-sx="parallax" data-sx-speed="0.25" loading="lazy">
       <h3 data-sx="parallax" data-sx-speed="-0.15">Built for the<br><em style="color:var(--gold)">next decade.</em></h3>
-      <img class="float" src="../presentations/north-walton-krishna/img/mcg-branded-render.webp" alt="" data-sx="parallax" data-sx-speed="-0.45" loading="lazy">
+      <img class="float" src="../presentations/north-walton-krishna/img/concept-render.webp" alt="" data-sx="parallax" data-sx-speed="-0.45" loading="lazy">
     </div>
     <p class="note" style="margin-top:24px">Background, headline and floating image move at three different speeds, creating real depth (skill guideline: background 0.2×, foreground 1×, floating 1.2×). Parallax is automatically disabled on phones.</p>
   </div>
